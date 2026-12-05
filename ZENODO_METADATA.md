@@ -9,8 +9,8 @@
 
 | Field | Value |
 |---|---|
-| Reserved DOI | `10.5281/zenodo.________` (to be filled) |
-| Concept DOI | assigned at the first publish |
+| Reserved DOI | `10.5281/zenodo.24858804` (reserved; resolves after publish) |
+| Concept DOI | assigned at the first publish (reserved DOI becomes the v1.0.0 record) |
 | Title | Adaptive Contravariant Projection, Discrete Metric-Automorphism Tori, and Strong-Field Regularisation Audits on Cut-and-Project Icosahedral Quasicrystals |
 | Creator | Chen, Yen-Fu (ORCID `0009-0007-5349-6846`, Jecision Co., Ltd.) |
 | Resource type | Software |

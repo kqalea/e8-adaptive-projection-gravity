@@ -46,4 +46,4 @@ Code: MIT (`LICENSE`). Manuscript, figures, logs: CC BY 4.0 (`LICENSE-CC-BY-4.0.
 
 ## Citation
 
-Concept DOI and version DOI are recorded in `ZENODO_METADATA.md` once the archive is released; see `CITATION.cff`.
+Archived release: `v1.0.0`, DOI `10.5281/zenodo.24858804` (record reserved; resolves when the archive is published). See `ZENODO_METADATA.md` and `CITATION.cff`.

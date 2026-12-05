@@ -10,6 +10,7 @@ authors:
     email: "dev@jecision.com"
 url: "https://github.com/kqalea/e8-adaptive-projection-gravity"
 repository-code: "https://github.com/kqalea/e8-adaptive-projection-gravity"
+doi: "10.5281/zenodo.24858804"
 version: "1.0.0"
 date-released: "2026-12-05"
 license: MIT
