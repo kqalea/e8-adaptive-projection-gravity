@@ -1,0 +1,8 @@
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/figs/*.aux
+paper/figs/*.log
+paper/figs/*.out
+.DS_Store
