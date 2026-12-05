@@ -1,0 +1,31 @@
+=========================================================================
+Paper 6 R1 must-do 4 (fixed): real proper volume lock, per-radius SEM and wall scan
+=========================================================================
+
+[G-lb] 1-hop conformal Rayleigh quotient, K = +0.04, R0 = 3.0:
+[G-lb] h = 1.00: R_discrete = 1.17072285, R_cont = 1.31679146, rel err = 1.1093e-1
+[G-lb] h = 0.75: R_discrete = 1.20241515, R_cont = 1.31679146, rel err = 8.6860e-2
+[G-lb] h = 0.50: R_discrete = 1.27284326, R_cont = 1.31679146, rel err = 3.3375e-2
+[G-lb] fitted order: p(1.00->0.75) = 0.850, p(0.75->0.50) = 2.359
+
+[G-sem] per-radius 5-point gamma_J with jackknife SE (da_r fixed, adaptive unlocked):
+[G-sem] R_ent = 1.80: gamma_J = -0.0444 +- 0.3857 (R^2 = 0.0095)
+[G-sem] R_ent = 1.90: gamma_J = +0.7598 +- 0.2817 (R^2 = 0.9566)
+[G-sem] R_ent = 2.00: gamma_J = +0.4700 +- 0.3990 (R^2 = 0.9533)
+[G-sem] R_ent = 2.10: gamma_J = +0.8702 +- 0.3464 (R^2 = 0.9876)
+[G-sem] R_ent = 2.20: gamma_J = +0.7853 +- 0.1804 (R^2 = 0.9225)
+
+[G-vor-lock] per-radius 5-point gamma_J after locking the real Voronoi volume (<0.1%):
+[G-vor-lock] R_ent = 1.80: gamma_J = +1.3585 +- 0.2250 (R^2 = 0.9101)
+[G-vor-lock] R_ent = 1.90: gamma_J = +1.2356 +- 0.2633 (R^2 = 0.9182)
+[G-vor-lock] R_ent = 2.00: gamma_J = +1.2248 +- 0.1686 (R^2 = 0.9807)
+[G-vor-lock] R_ent = 2.10: gamma_J = +1.1059 +- 0.1541 (R^2 = 0.9972)
+[G-vor-lock] R_ent = 2.20: gamma_J = +1.1694 +- 0.1193 (R^2 = 0.9969)
+[G-vor-lock] 5-radius pooled: unlocked gamma_J = +0.6030 (R^2 = 0.9996); locked gamma_J = +1.2088 (R^2 = 0.9858)
+
+[G-wall] wall scan R_int in {3.50, 4.00, 4.60}, R_ent = 2.00, 4 phases x 1 centre:
+[G-wall] R_int = 3.50: Frozen gamma_J = -1.2266 (R^2 = 0.9915); Adaptive gamma_J = +0.2444 (R^2 = 0.6116)
+[G-wall] R_int = 4.00: Frozen gamma_J = -1.5026 (R^2 = 0.9947); Adaptive gamma_J = -0.0545 (R^2 = 0.0676)
+[G-wall] R_int = 4.60: Frozen gamma_J = -1.6338 (R^2 = 0.9958); Adaptive gamma_J = -0.1485 (R^2 = 0.3733)
+
+[exp3b-r1] COMPLETE, total wall time 1511.3s

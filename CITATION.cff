@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software or the archived logs, please cite the accompanying manuscript and this software archive."
+title: "Adaptive Contravariant Projection, Discrete Metric-Automorphism Tori, and Strong-Field Regularisation Audits on Cut-and-Project Icosahedral Quasicrystals"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Yen-Fu
+    orcid: "https://orcid.org/0009-0007-5349-6846"
+    affiliation: "Jecision Co., Ltd."
+    email: "dev@jecision.com"
+url: "https://github.com/kqalea/e8-adaptive-projection-gravity"
+repository-code: "https://github.com/kqalea/e8-adaptive-projection-gravity"
+version: "1.0.0"
+date-released: "2026-12-05"
+license: MIT
+keywords:
+  - quasicrystal
+  - cut-and-project
+  - E8 lattice
+  - strong-field gravity
+  - entanglement entropy

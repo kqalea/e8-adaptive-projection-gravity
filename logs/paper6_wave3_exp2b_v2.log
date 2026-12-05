@@ -1,0 +1,37 @@
+=========================================================================
+Paper 6 Phase 12 Wave 3 Part A v2: exact 4^4 torus gate G3-1d
+=========================================================================
+
+[G3-1d 4^4] a_tau = 1.0, L_tau = 4: S_B'' = -4.53925607e0, S_E'' = -4.53925607e0, c_EM^2 = 1.000000000000 (|c-1| = 6.22e-15) -> PASS
+[G3-1d 4^3xinf] a_tau = 0.01, N_half = 16: c_EM^2 = -0.983532
+[G3-1d 4^3xinf] a_tau = 1.00, N_half = 16: c_EM^2 = -1.554081
+[G3-1d 4^3xinf] a_tau = 1.50, N_half = 16: c_EM^2 = -1.521971
+[G3-1a N16] D6 constant potential: |integral S_E''| = 1.537e-12 (threshold < 1e-12) -> CHECK
+[G3-1b-nonconst] V = 61, phi = W2 cos(k.x), w = 0.73: FD = +1.69172885e0, analytic = +1.69173054e0, rel = 9.950e-7 -> PASS
+
+[Step4] Paper 5 cavity scan (R_box = 7.5, R_int = 4.5, R_win = 3.8), k0 = 0.55
+[Step4] D6: V = 303, E = 1290, nb = 6.282324
+[Step4] D6 a_tau =  0.01: Z_B = +8.318015e-2, Z_E = +4.791121e-2, c_EM^2 = 1.736131
+[Step4] D6 a_tau =  0.80: Z_B = +5.668776e-2, Z_E = +4.420710e-2, c_EM^2 = 1.282323
+[Step4] D6 a_tau =  1.00: Z_B = +5.249759e-2, Z_E = +4.631309e-2, c_EM^2 = 1.133537
+[Step4] D6 a_tau =  1.15: Z_B = +5.027676e-2, Z_E = +4.808277e-2, c_EM^2 = 1.045629
+[Step4] D6 a_tau =  1.30: Z_B = +4.878635e-2, Z_E = +4.963630e-2, c_EM^2 = 0.982876
+[Step4] D6 a_tau =  1.50: Z_B = +4.757469e-2, Z_E = +5.109566e-2, c_EM^2 = 0.931091
+[G3-1c] D6: a_tau = 0.01 c_EM^2 = 1.736131 vs Paper 5 ref 1.7399 (rel 2.17e-3)
+[Step4] D6 c_EM^2 = 1.000 crossing at a_tau ~ 1.2591
+[Step4] Z3: V = 389, E = 960, nb = 6.259719
+[Step4] Z3 a_tau =  0.01: Z_B = +7.654285e-2, Z_E = +4.405791e-2, c_EM^2 = 1.737324
+[Step4] Z3 a_tau =  0.80: Z_B = +4.968051e-2, Z_E = +3.994109e-2, c_EM^2 = 1.243845
+[Step4] Z3 a_tau =  1.00: Z_B = +4.534089e-2, Z_E = +4.214917e-2, c_EM^2 = 1.075724
+[Step4] Z3 a_tau =  1.15: Z_B = +4.302188e-2, Z_E = +4.403551e-2, c_EM^2 = 0.976982
+[Step4] Z3 a_tau =  1.30: Z_B = +4.147788e-2, Z_E = +4.573191e-2, c_EM^2 = 0.906979
+[Step4] Z3 a_tau =  1.50: Z_B = +4.028093e-2, Z_E = +4.740725e-2, c_EM^2 = 0.849679
+[G3-1c] Z3: a_tau = 0.01 c_EM^2 = 1.737324 vs Paper 5 ref 1.7390 (rel 9.64e-4)
+[Step4] Z3 c_EM^2 = 1.000 crossing at a_tau ~ 1.1150
+
+[Step5] 16-direction I_h CV at R_int = 4.0, R_win = 3.3, a_tau = 1.0, k0 = 0.55
+[Step5] D6: Z_B CV = 0.0000%, Z_E CV = 0.0004% (16 directions)
+[Step5] Z3: Z_B CV = 0.6609%, Z_E CV = 0.0327% (16 directions)
+[Step5] suppression ratio CV(Z3)/CV(D6): Z_B = 26821.12x, Z_E = 82.37x
+
+[exp2b-v2] COMPLETE, total wall time 2732.5s

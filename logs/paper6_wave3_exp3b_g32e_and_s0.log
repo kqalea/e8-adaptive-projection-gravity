@@ -1,0 +1,22 @@
+=========================================================================
+Exp 3B G3-2e: exact constant-Omega0 flat-space invariance (manual coordinate scaling)
+=========================================================================
+
+[G3-2e a] Omega0 = 1/phi = 0.618033989, V = 223 (ref 223), rho = 3.236068
+[G3-2e a]   1-hop dS/S0 = -8.660e-15 -> PASS
+[G3-2e a]   2-hop dS/S0 = -0.271747 (fake drift)
+[G3-2e b] Omega0 = 0.961538462 (K=+0.04 boundary), 12 samples:
+[G3-2e b]   1-hop <dS/S0> = +6.078e-15 -> PASS
+[G3-2e b]   2-hop <dS/S0> = -0.022320 (fake drift)
+
+[G3-2e c] flat K = 0 finite-radius scaling (12 flat configs):
+[G3-2e c]   R_ent   <N_A>    <S_0>        S0/(4 pi R^2)   A = 4 pi R^2
+[G3-2e c]   1.80    23.75  +8.334253e0   +2.046972e-1   4.071504e1
+[G3-2e c]   1.90    27.83  +9.357614e0   +2.062757e-1   4.536460e1
+[G3-2e c]   2.00    33.33  +1.054631e1   +2.098122e-1   5.026548e1
+[G3-2e c]   2.10    38.92  +1.167645e1   +2.106989e-1   5.541769e1
+[G3-2e c]   2.20    44.50  +1.280647e1   +2.105591e-1   6.082123e1
+[G3-2e c] linear fit S0 = c2*A + c0: c2 = 2.239565e-1, c0 = -7.693466e-1, c2*A(2.0)/S0(2.0) = 1.06741
+[G3-2e c] power law S0 ~ A^q: q = d(ln S0)/d(ln A) = 1.07812
+
+[exp3b-g32e] COMPLETE, total wall time 64.3s

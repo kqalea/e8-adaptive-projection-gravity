@@ -1,0 +1,61 @@
+\documentclass[border={6pt 6pt 8pt 6pt}]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\definecolor{cE8}{RGB}{20,90,160}
+\definecolor{cZ3}{RGB}{190,60,40}
+\definecolor{cGr}{RGB}{30,130,80}
+\definecolor{cOr}{RGB}{200,120,20}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=2.1cm},
+  width=7.2cm, height=5.8cm,
+  tick label style={font=\scriptsize}, label style={font=\small},
+  title style={font=\small},
+  legend style={font=\tiny, draw=gray!40, fill=white, fill opacity=0.94,
+                text opacity=1, cells={anchor=west}},
+  grid=major, grid style={gray!20},
+]
+\nextgroupplot[
+  title={(a) Equal-volume $I_h$ window DSI ($R_{\mathrm{int}}=4.5$)},
+  ybar=3pt, bar width=9pt,
+  symbolic x coords={Sphere, RTC, Icosa, Dodeca},
+  xtick={Sphere, RTC, Icosa, Dodeca},
+  ylabel={fundamental DSI $A_1 / \mathrm{mean}$ [\%]},
+  enlarge x limits=0.22,
+  ymin=0, ymax=10.5,
+  legend pos=north west,
+]
+\addplot[fill=cE8!75, draw=cE8, thick] coordinates {
+  (Sphere,4.3194) (RTC,1.6696) (Icosa,0.8250) (Dodeca,5.7054) };
+\addlegendentry{$\langle\mathrm{diag}/\mathrm{vol}\rangle$ (Wilson weight)}
+\addplot[fill=cOr!70, draw=cOr, thick] coordinates {
+  (Sphere,2.197) (RTC,5.511) (Icosa,6.871) (Dodeca,5.364) };
+\addlegendentry{coordination $2E/V$}
+\node[font=\tiny, anchor=south, color=cE8] at (axis cs:Icosa,0.95) {$0.83\%$};
+
+\nextgroupplot[
+  title={(b) Pisot-period profile ($\varepsilon \in [0, \ln\phi]$)},
+  xlabel={normalized scale $\varepsilon / \ln\phi$},
+  ylabel={$\langle\mathrm{diag}/\mathrm{vol}\rangle / \mathrm{mean} - 1$ [\%]},
+  xmin=-0.04, xmax=1.04, ymin=-5.2, ymax=5.6,
+  legend pos=north west,
+]
+\addplot[color=cZ3, mark=square*, mark size=2.1pt, thick, dashed] coordinates {
+  (0.000,0.592) (0.125,-3.247) (0.250,-4.344) (0.375,-2.966)
+  (0.500,-0.265) (0.625,2.193) (0.750,4.111) (0.875,3.925) (1.000,0.592) };
+\addlegendentry{Sphere ($A_1 = 4.32\%$)}
+\addplot[color=cE8, mark=triangle*, mark size=2.2pt, thick] coordinates {
+  (0.000,-0.043) (0.125,-2.306) (0.250,-1.261) (0.375,-0.696)
+  (0.500,0.244) (0.625,0.801) (0.750,1.335) (0.875,1.927) (1.000,-0.043) };
+\addlegendentry{RTC ($A_1 = 1.67\%$)}
+\addplot[color=cGr, mark=*, mark size=2.2pt, thick] coordinates {
+  (0.000,0.219) (0.125,-1.195) (0.250,-0.722) (0.375,0.194)
+  (0.500,-0.673) (0.625,0.013) (0.750,0.525) (0.875,1.641) (1.000,0.219) };
+\addlegendentry{Icosa ($A_1 = 0.83\%$)}
+\addplot[color=black!50, dotted, domain=-0.04:1.04] {0.0};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+=========================================================================
+Paper 6 R1 wall-lock: Frozen vs Adaptive proper-volume lock, R_ent = 2.00
+=========================================================================
+
+[wall-lock] R_int = 3.50: <V_locked/V0 - 1> frozen = +9.4689e-4, adaptive = -1.0658e-3
+[wall-lock] R_int = 3.50: Frozen   unlocked -0.6252 +- 0.3058 (R^2 0.9678) | locked -0.3003 +- 0.1477 (R^2 0.9059)
+[wall-lock] R_int = 3.50: Adaptive unlocked +0.7343 +- 0.3956 (R^2 0.9820) | locked +1.4575 +- 0.1732 (R^2 0.9853)
+[wall-lock] R_int = 4.00: <V_locked/V0 - 1> frozen = +9.4689e-4, adaptive = -1.0658e-3
+[wall-lock] R_int = 4.00: Frozen   unlocked -0.9051 +- 0.3050 (R^2 0.9884) | locked -0.5741 +- 0.1459 (R^2 0.9673)
+[wall-lock] R_int = 4.00: Adaptive unlocked +0.4700 +- 0.3990 (R^2 0.9533) | locked +1.2248 +- 0.1686 (R^2 0.9807)
+[wall-lock] R_int = 4.40: <V_locked/V0 - 1> frozen = +9.4689e-4, adaptive = -1.0658e-3
+[wall-lock] R_int = 4.40: Frozen   unlocked -1.0059 +- 0.3055 (R^2 0.9912) | locked -0.6730 +- 0.1469 (R^2 0.9758)
+[wall-lock] R_int = 4.40: Adaptive unlocked +0.3922 +- 0.3978 (R^2 0.9335) | locked +1.1568 +- 0.1648 (R^2 0.9789)
+
+[exp3b-wall-lock] COMPLETE, total wall time 1436.3s

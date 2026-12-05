@@ -1,0 +1,14 @@
+=========================================================================
+Paper 6 [G0-2] D6 rank-3 diagonal metric automorphism theorem
+  M_(k1,k2,k3): par -> diag(phi^k1, phi^k2, phi^k3) par, perp -> diag(phi^-k1, ...) perp
+  generators: (1,1,-2) conformal-anisotropic, (3,0,0) Schwarzschild, (3,-3,0) e+ shear
+=========================================================================
+
+[G0-2a] M( 1, 1,-2): 60/60 D6 roots preserved; Z^6 e_0 -> None (must be None)
+[G0-2a] M( 3, 0, 0): 60/60 D6 roots preserved; Z^6 e_0 -> None (must be None)
+[G0-2a] M( 3,-3, 0): 60/60 D6 roots preserved; Z^6 e_0 -> None (must be None)
+[G0-2] base: V = 223, E = 930, w_core = 1.54737595e-1
+[G0-2b] M( 1, 1,-2): V = 223, E = 930, max|dx| = 2.220e-16, mapped_topo_diff = 0, rel_dw = 1.596e-14 (frozen-1hop 2.576e0) -> PASS
+[G0-2b] M( 3, 0, 0): V = 223, E = 930, max|dx| = 4.441e-16, mapped_topo_diff = 0, rel_dw = 4.305e-15 (frozen-1hop 4.856e0) -> PASS
+[G0-2b] M( 3,-3, 0): V = 223, E = 930, max|dx| = 4.965e-16, mapped_topo_diff = 0, rel_dw = 1.632e-14 (frozen-1hop 8.636e-1) -> PASS
+[G0-2] PASS: D6 rank-3 metric automorphism theorem (105.3s)

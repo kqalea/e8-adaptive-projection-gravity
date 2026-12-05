@@ -1,0 +1,76 @@
+\documentclass[border={6pt 6pt 10pt 6pt}]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\definecolor{cE8}{RGB}{20,90,160}
+\definecolor{cZ3}{RGB}{190,60,40}
+\definecolor{cGr}{RGB}{30,130,80}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=2.1cm},
+  width=7.2cm, height=5.8cm,
+  tick label style={font=\scriptsize}, label style={font=\small},
+  title style={font=\small},
+  legend style={font=\tiny, draw=gray!40, fill=white, fill opacity=0.94,
+                text opacity=1, cells={anchor=west}},
+  grid=major, grid style={gray!20},
+]
+\nextgroupplot[
+  title={(a) Horizon spin-2 stiffness $Z_{\mathrm{grav}}(s)/Z_0$},
+  xmode=log,
+  xlabel={volume expansion factor $s^3 = \Psi_0^6$},
+  ylabel={normalized stiffness $Z_{\mathrm{grav}} / Z_0$},
+  xtick={1,4.236,16,64}, xticklabels={1,$\phi^3$,16,64},
+  xmin=0.85, xmax=115, ymin=0.0, ymax=2.65,
+  legend pos=north east,
+]
+\addplot[color=cZ3, mark=square*, mark size=2.2pt, thick, dashed] coordinates {
+  (1.000,1.00000) (1.434,1.75100) (2.058,2.14498) (2.953,2.16766)
+  (3.567,2.08163) (4.236,1.96644) (64.000,0.25501) (76.015,0.21667) };
+\addlegendentry{Frozen ($-78.3\%$ at $76\times$)}
+\addplot[color=cE8, mark=*, mark size=2.2pt, thick] coordinates {
+  (1.000,1.00000) (1.434,1.44943) (2.058,0.23110) (2.953,0.76371)
+  (3.567,0.58183) (4.236,0.99983) (64.000,0.58163) (76.015,1.00007) };
+\addlegendentry{Adaptive origin ($0.582\times$ at $s_H$)}
+\addplot[only marks, mark=star, mark size=3.4pt, color=cGr, thick,
+  error bars/.cd, y dir=both, y explicit] coordinates {
+  (2.058,0.9686) +- (0,0.0)
+  (64.000,0.9790) +- (0,0.141) };
+\addlegendentry{Off-origin phason ($0.979\pm 0.141$)}
+\addplot[color=black!60, dotted, thick, domain=0.85:115] {1.0};
+\node[font=\tiny, anchor=east, color=cE8] at (axis cs:44,0.57) {$s_H$ orig.~($0.582\times$)};
+
+\nextgroupplot[
+  title={(b) Inhomogeneous throat ($r_H = 12$)},
+  ymode=log,
+  symbolic x coords={Frozen, Adaptive},
+  xtick={Frozen, Adaptive},
+  xticklabels={Frozen ($n{=}277$), Adaptive ($n{=}5{,}284$)},
+  ylabel={proper cell volume $\widetilde{V}_u = \Psi^6 V_u$},
+  enlarge x limits=0.45,
+  ymin=0.35, ymax=110,
+]
+\draw[cZ3, thick] (axis cs:Frozen,4.565) -- (axis cs:Frozen,56.178);
+\draw[cZ3!55, line width=8pt] (axis cs:Frozen,6.684) -- (axis cs:Frozen,34.285);
+\addplot[only marks, mark=-, mark size=7pt, color=cZ3, thick] coordinates {
+  (Frozen,4.565) (Frozen,56.178) };
+\addplot[only marks, mark=square*, mark size=3.0pt, color=cZ3] coordinates {
+  (Frozen,12.465) };
+
+\draw[cE8, thick] (axis cs:Adaptive,0.5926) -- (axis cs:Adaptive,2.3170);
+\draw[cE8!55, line width=8pt] (axis cs:Adaptive,0.7661) -- (axis cs:Adaptive,1.2824);
+\addplot[only marks, mark=-, mark size=7pt, color=cE8, thick] coordinates {
+  (Adaptive,0.5926) (Adaptive,2.3170) };
+\addplot[only marks, mark=*, mark size=3.0pt, color=cE8] coordinates {
+  (Adaptive,0.9675) };
+
+\draw[black!60, dotted, thick] (axis cs:Frozen,1.0) -- (axis cs:Adaptive,1.0);
+\node[font=\tiny, anchor=west, align=left, color=cZ3] at (axis cs:Frozen,12.5)
+  {\quad med $12.47$\\\quad CV $67.9\%$};
+\node[font=\tiny, anchor=south, align=center, color=cE8] at (axis cs:Adaptive,2.6)
+  {med $\mathbf{0.9675}$\\$p_{10}\text{--}p_{90}: [0.77, 1.28]$\\CV $\mathbf{20.7\%}$};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

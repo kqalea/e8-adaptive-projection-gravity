@@ -1,0 +1,22 @@
+=========================================================================
+Paper 6 Phase 12 Wave 2 fix: BFS completeness, horizon protector shell, phason check
+  R_box = 7.50, R_int = 4.50, R_win = 3.80, m_0 = 0.05, Lam = 1.20
+=========================================================================
+
+[G1-0c-fix] N_box: s=1 1727, s_red 1847, s_H 1847, s* 1727 (V_int 303 / 375 / 375 / 303)
+[G1-0c-fix] Z(s=1) = +9.49694614e-3, Z(s_red) = +5.52373454e-3, Z(s_H) = +5.52371441e-3, Z(s*) = +9.49681867e-3
+[G1-0c-fix] s_H vs s_red rel = 3.64e-6; s* vs s=1 rel = 1.34e-5 -> CHECK
+
+[Exp1-C-fix] real-space Schwarzschild throat (r_H = 12, x_BH = (0,0,-5)), stats on |x| <= 4.50 and d >= 3.0
+[Exp1-C-fix] Frozen: n = 277, min = 4.5650e0, p10 = 6.6839e0, median = 1.2465e1, p90 = 3.4285e1, max = 5.6178e1, max/min = 12.306, CV = 67.93%
+[Exp1-C-fix] Adaptive: n = 5284, min = 5.9258e-1, p10 = 7.6608e-1, median = 9.6748e-1, p90 = 1.2824e0, max = 2.3170e0, max/min = 3.910, CV = 20.68% (div_err = 2.09e-14)
+
+[phason] off-origin phason check (Sphere, M_ph = 2, c_perp = s * c0):
+[phason] s = 1.0000: c=0 V = 303, Z = +9.496946e-3
+[phason] s = 1.0000: c=(+0.41,+0.73,+0.29) V = 370, Z = +7.901165e-3, Z/Z0 = +0.83197
+[phason] s = 1.0000: c=(+0.83,-0.37,+0.53) V = 376, Z = +8.679170e-3, Z/Z0 = +0.91389
+[phason] s = 1.2720: c=0 V = 403, Z = +2.194744e-3
+[phason] s = 1.2720: c=(+0.52,+0.93,+0.37) V = 396, Z = +8.693190e-3, Z/Z0 = +3.96091
+[phason] s = 1.2720: c=(+1.06,-0.47,+0.67) V = 388, Z = +7.367018e-3, Z/Z0 = +3.35666
+
+[wave2-fix] COMPLETE, total wall time 174.5s

@@ -1,0 +1,58 @@
+\documentclass[border={6pt 6pt 10pt 6pt}]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\definecolor{cE8}{RGB}{20,90,160}
+\definecolor{cZ3}{RGB}{190,60,40}
+\definecolor{cGr}{RGB}{30,130,80}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=2.1cm},
+  width=7.2cm, height=5.8cm,
+  tick label style={font=\scriptsize}, label style={font=\small},
+  title style={font=\small},
+  legend style={font=\tiny, draw=gray!40, fill=white, fill opacity=0.94,
+                text opacity=1, cells={anchor=west}},
+  grid=major, grid style={gray!20},
+]
+\nextgroupplot[
+  title={(a) Cavity crossing $c_{\mathrm{EM}}^2(a_\tau)$ ($R_{\mathrm{int}}=4.5$)},
+  xlabel={Euclidean time spacing $a_\tau$},
+  ylabel={speed ratio $c_{\mathrm{EM}}^2 = Z_B / Z_E$},
+  xmin=-0.05, xmax=1.60, ymin=0.78, ymax=1.88,
+  legend pos=north east,
+]
+\addplot[color=cE8, mark=*, mark size=2.3pt, thick] coordinates {
+  (0.01,1.7361) (0.80,1.2823) (1.00,1.1335) (1.15,1.0456) (1.30,0.9829) (1.50,0.9311) };
+\addlegendentry{$D_6 \rightarrow H_3$ ($a_\tau^* = 1.2591$)}
+\addplot[color=cZ3, mark=square*, mark size=2.1pt, thick, dashed] coordinates {
+  (0.01,1.7373) (0.80,1.2438) (1.00,1.0757) (1.15,0.9770) (1.30,0.9070) (1.50,0.8497) };
+\addlegendentry{$\mathbb{Z}^3$ ($a_\tau^* = 1.1150$)}
+\addplot[only marks, mark=star, mark size=3.4pt, color=cGr, thick] coordinates {
+  (1.00,1.0000) };
+\addlegendentry{$4^4$ symm.~id.~($6.2{\times}10^{-15}$)}
+\addplot[color=black!60, dotted, thick, domain=-0.05:1.60] {1.0};
+
+\nextgroupplot[
+  title={(b) Multi-parameter $\Lambda$-audit at fixed $a_\tau^*$},
+  xlabel={spectral cutoff $\Lambda$ ($k_0 = 0.55$)},
+  ylabel={speed ratio $c_{\mathrm{EM}}^2(\Lambda; a_\tau^*)$},
+  xtick={0.90,1.20,1.50},
+  xmin=0.82, xmax=1.58, ymin=0.96, ymax=1.11,
+  legend pos=north west,
+]
+\addplot[color=cE8, mark=*, mark size=2.4pt, thick] coordinates {
+  (0.90,0.9943) (1.20,0.9977) (1.50,1.0653) };
+\addlegendentry{$D_6$ ($a_\tau^*=1.2591$)}
+\addplot[color=cZ3, mark=square*, mark size=2.2pt, thick, dashed] coordinates {
+  (0.90,1.0174) (1.20,0.9974) (1.50,1.0066) };
+\addlegendentry{$\mathbb{Z}^3$ ($a_\tau^*=1.1150$)}
+\addplot[color=black!60, dotted, thick, domain=0.82:1.58] {1.0};
+\node[font=\tiny, anchor=east, align=right, color=cE8] at (axis cs:1.55,1.036)
+  {$+6.5\%$ UV jump\\(near $2/a_\tau^*=1.59$)};
+\node[font=\tiny, anchor=north, color=cGr] at (axis cs:1.05,0.988) {IR plateau ($<0.7\%$)};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

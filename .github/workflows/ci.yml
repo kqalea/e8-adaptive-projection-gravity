@@ -1,0 +1,28 @@
+name: Paper 6 CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust engines (0 error / 0 warning)
+        run: |
+          cd src
+          for f in *.rs; do
+            rustc -O "$f" -o "/tmp/${f%.rs}" 2> "/tmp/${f%.rs}.log"
+            test ! -s "/tmp/${f%.rs}.log"
+          done
+      - name: Manuscript compile (0 error / 0 overfull / 0 undefined)
+        run: |
+          cd paper
+          pdflatex -interaction=nonstopmode paper_6.tex > /tmp/p1.log
+          pdflatex -interaction=nonstopmode paper_6.tex > /tmp/p2.log
+          ! grep -q '^!' /tmp/p2.log
+          ! grep -q 'Overfull' /tmp/p2.log
+          ! grep -q 'undefined' /tmp/p2.log
+      - name: Number traceability
+        run: python3 tools/verify_paper6_numbers.py

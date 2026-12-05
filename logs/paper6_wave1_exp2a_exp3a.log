@@ -1,0 +1,95 @@
+=========================================================================
+Paper 6 / Phase 12 Wave 1: Exp 2A [G0-3] + Exp 3A four-shape DSI showdown
+=========================================================================
+
+=========================================================================
+[Part A] Exp 2A [G0-3]: E8 = Glue_(Z2^2)(D6 + D2), 240 roots, rank-4 T^4
+=========================================================================
+[G0-3a] E8 roots: 240 total (112 all-even + 128 all-odd), is_in_e8 enforced
+[G0-3b] coset census: (0,0) total = 64 (D6-pure 60 + D2-pure 4), (v,v) = 48, (s,s) = 64, (c,c) = 64
+[G0-3b]   coset (D6,D2) = (0,0) : 64 roots
+[G0-3b]   coset (D6,D2) = (v,v) : 48 roots
+[G0-3b]   coset (D6,D2) = (s,s) : 64 roots
+[G0-3b]   coset (D6,D2) = (c,c) : 64 roots
+[G0-3c] ( 1, 1, 1, 1) isotropic conformal                    mapped 240/240, unique 240, det = +1, max|dpar| = 1.11e-16, max|dt_par| = 1.11e-16, max|dt_perp| = 2.22e-16 -> PASS
+[G0-3c] (-3, 3, 0, 0) Schwarzschild |g_tt g_rr| = 1          mapped 240/240, unique 240, det = +1, max|dpar| = 2.22e-16, max|dt_par| = 3.33e-16, max|dt_perp| = 3.55e-15 -> PASS
+[G0-3c] ( 0, 3,-3, 0) pure spatial GW shear                  mapped 240/240, unique 240, det = +1, max|dpar| = 2.22e-16, max|dt_par| = 0.00e0, max|dt_perp| = 0.00e0 -> PASS
+[G0-3c] ( 0, 0, 0, 3) pure z-axis spatial scaling            mapped 240/240, unique 240, det = -1, max|dpar| = 2.22e-16, max|dt_par| = 0.00e0, max|dt_perp| = 0.00e0 -> PASS
+[G0-3c] (-2, 1, 1, 1) isotropic redshift + expansion         mapped 240/240, unique 240, det = -1, max|dpar| = 1.11e-16, max|dt_par| = 3.33e-16, max|dt_perp| = 1.78e-15 -> PASS
+[G0-3c] ( 1, 1, 1,-2) minimal spatial shear + time phi       mapped 240/240, unique 240, det = -1, max|dpar| = 1.11e-16, max|dt_par| = 1.11e-16, max|dt_perp| = 2.22e-16 -> PASS
+[G0-3c] ( 3, 0, 0, 0) pure time redshift phi^3               mapped 240/240, unique 240, det = -1, max|dpar| = 0.00e0, max|dt_par| = 4.44e-16, max|dt_perp| = 4.44e-16 -> PASS
+[G0-3d] (1,1,1,1) coset permutation table:
+[G0-3d]   (0,0) -> (0,0) : 64 roots
+[G0-3d]   (v,v) -> (c,c) : 48 roots
+[G0-3d]   (c,c) -> (s,s) : 64 roots
+[G0-3d]   (s,s) -> (v,v) : 64 roots
+[G0-3e] negative controls (time/space locked by the 176 glue roots):
+[G0-3e] ( 1, 0, 0, 0): (0,0) pass 64/64, glue pass 0/176 -> PASS (locked)
+[G0-3e] ( 0, 1, 1, 1): (0,0) pass 64/64, glue pass 0/176 -> PASS (locked)
+[G0-3e] ( 1, 2, 2, 2): (0,0) pass 64/64, glue pass 0/176 -> PASS (locked)
+[G0-3] PASS: rank-4 Z^4 theorem and glue locking (0.0s)
+
+=========================================================================
+[Part B] Exp 3A: four I_h window shapes at identical unit proper density
+=========================================================================
+[Exp3A] R_int = 4.50, R_box = 7.50, M_ph = 32, V_target = 2.14466058485e0
+[G0-4] sphere w0 = 0.80000: w = 0.80000, <diag/vol> mean = 6.18690602e0, A1/mean = 4.5514%, phase = +1.52629, endpoint = 1.43e-16
+[G0-4] sphere w0' = phi^0.25 * w0: w = 0.90227, <diag/vol> mean = 6.20827409e0, A1/mean = 4.4493%, phase = -3.09719, endpoint = 1.49e-16
+[G0-4] amplitude ratio = 0.97759, phase shift = +1.65970 (expected +1.57080) -> PASS
+
+
+[Exp3A] === Sphere window: h_unit = 0.800000, V = 2.14466058485e0 (rel err 0.00e0) ===
+[Exp3A]   j  eps/lnphi   V_win      <V>    2E/V   <diag/vol>   min_edge   <vol>
+[Exp3A]  0    0.000   2.14466e0   372.1   7.685   +6.212294e0   9.1549e-1   9.99209e-1
+[Exp3A]  1    0.125   2.56879e0   374.8   7.651   +5.975222e0   6.0088e-1   9.98463e-1
+[Exp3A]  2    0.250   3.07680e0   388.4   7.602   +5.907459e0   6.3814e-1   1.00258e0
+[Exp3A]  3    0.375   3.68527e0   391.1   7.605   +5.992588e0   6.7770e-1   1.00355e0
+[Exp3A]  4    0.500   4.41408e0   386.1   7.832   +6.159352e0   7.1972e-1   1.00296e0
+[Exp3A]  5    0.625   5.28701e0   382.8   7.946   +6.311197e0   7.6434e-1   1.00056e0
+[Exp3A]  6    0.750   6.33258e0   373.8   7.900   +6.429625e0   8.1172e-1   1.00411e0
+[Exp3A]  7    0.875   7.58492e0   374.6   7.805   +6.418152e0   8.6205e-1   9.92366e-1
+[Exp3A]  8    1.000   9.08493e0   372.1   7.685   +6.212294e0   9.1549e-1   9.99209e-1
+[Exp3A] Summary Sphere: endpoint rel = 0.00e0, <V> mean = 379.5, 2E/V mean = 7.7533 (A1/mean 2.197%), <diag/vol> mean = 6.175736e0 (A1/mean 4.3194%, ptp 8.4551%), min_edge in [6.0088e-1, 9.1549e-1]
+[Exp3A] RTC reference: h_ref = phi/2 = 0.809017, V_ref = 2.500000, 2 h_ref = 1.618034
+
+[Exp3A] === RTC window: h_unit = 0.768712, V = 2.14466058485e0 (rel err 4.14e-16) ===
+[Exp3A]   j  eps/lnphi   V_win      <V>    2E/V   <diag/vol>   min_edge   <vol>
+[Exp3A]  0    0.000   2.14466e0   372.8   7.997   +6.065449e0   9.1549e-1   1.00129e0
+[Exp3A]  1    0.125   2.56879e0   377.0   7.703   +5.928134e0   6.0088e-1   9.93899e-1
+[Exp3A]  2    0.250   3.07680e0   391.6   7.610   +5.991523e0   6.3814e-1   9.95265e-1
+[Exp3A]  3    0.375   3.68527e0   392.9   7.706   +6.025816e0   6.7770e-1   1.00209e0
+[Exp3A]  4    0.500   4.41408e0   387.4   8.018   +6.082862e0   7.1972e-1   1.00050e0
+[Exp3A]  5    0.625   5.28701e0   382.2   8.344   +6.116658e0   7.6434e-1   1.00207e0
+[Exp3A]  6    0.750   6.33258e0   373.9   8.521   +6.149104e0   8.1172e-1   1.00538e0
+[Exp3A]  7    0.875   7.58492e0   372.8   8.275   +6.184985e0   8.6205e-1   9.97496e-1
+[Exp3A]  8    1.000   9.08493e0   372.8   7.997   +6.065449e0   9.1549e-1   1.00129e0
+[Exp3A] Summary RTC: endpoint rel = 0.00e0, <V> mean = 380.4, 2E/V mean = 8.0218 (A1/mean 5.511%), <diag/vol> mean = 6.068066e0 (A1/mean 1.6696%, ptp 4.2328%), min_edge in [6.0088e-1, 9.1549e-1]
+
+[Exp3A] === Dodeca window: h_unit = 0.728363, V = 2.14466058485e0 (rel err 4.14e-16) ===
+[Exp3A]   j  eps/lnphi   V_win      <V>    2E/V   <diag/vol>   min_edge   <vol>
+[Exp3A]  0    0.000   2.14466e0   365.8   7.222   +6.445427e0   5.6581e-1   1.02184e0
+[Exp3A]  1    0.125   2.56879e0   370.6   7.489   +6.195435e0   6.0088e-1   1.00897e0
+[Exp3A]  2    0.250   3.07680e0   382.8   7.794   +6.026497e0   6.3814e-1   1.01678e0
+[Exp3A]  3    0.375   3.68527e0   392.4   7.825   +6.155553e0   6.7770e-1   1.00529e0
+[Exp3A]  4    0.500   4.41408e0   390.4   7.685   +6.412265e0   7.1972e-1   9.96042e-1
+[Exp3A]  5    0.625   5.28701e0   386.9   7.481   +6.660042e0   7.6434e-1   9.88530e-1
+[Exp3A]  6    0.750   6.33258e0   372.6   7.230   +6.705911e0   8.1172e-1   1.01134e0
+[Exp3A]  7    0.875   7.58492e0   372.1   6.952   +6.791923e0   8.6205e-1   1.00079e0
+[Exp3A]  8    1.000   9.08493e0   365.8   7.222   +6.445427e0   5.6581e-1   1.02184e0
+[Exp3A] Summary Dodeca: endpoint rel = 0.00e0, <V> mean = 377.7, 2E/V mean = 7.4597 (A1/mean 5.364%), <diag/vol> mean = 6.424132e0 (A1/mean 5.7054%, ptp 11.9149%), min_edge in [5.6581e-1, 8.6205e-1]
+
+[Exp3A] === Icosa window: h_unit = 0.751461, V = 2.14466058485e0 (rel err 1.24e-15) ===
+[Exp3A]   j  eps/lnphi   V_win      <V>    2E/V   <diag/vol>   min_edge   <vol>
+[Exp3A]  0    0.000   2.14466e0   369.8   8.015   +6.017383e0   9.1549e-1   1.00766e0
+[Exp3A]  1    0.125   2.56879e0   372.1   7.655   +5.932463e0   6.0088e-1   1.00742e0
+[Exp3A]  2    0.250   3.07680e0   389.0   7.505   +5.960852e0   6.3814e-1   1.00272e0
+[Exp3A]  3    0.375   3.68527e0   396.6   7.715   +6.015868e0   6.7770e-1   9.92062e-1
+[Exp3A]  4    0.500   4.41408e0   385.0   8.127   +5.963803e0   7.1972e-1   1.00603e0
+[Exp3A]  5    0.625   5.28701e0   380.4   8.517   +6.004996e0   7.6434e-1   1.00995e0
+[Exp3A]  6    0.750   6.33258e0   369.1   8.642   +6.035734e0   8.1172e-1   1.01900e0
+[Exp3A]  7    0.875   7.58492e0   370.0   8.358   +6.102744e0   8.6205e-1   1.00616e0
+[Exp3A]  8    1.000   9.08493e0   369.8   8.015   +6.017383e0   9.1549e-1   1.00766e0
+[Exp3A] Summary Icosa: endpoint rel = 2.95e-16, <V> mean = 378.0, 2E/V mean = 8.0668 (A1/mean 6.871%), <diag/vol> mean = 6.004230e0 (A1/mean 0.8250%, ptp 2.8360%), min_edge in [6.0088e-1, 9.1549e-1]
+
+[Part B] COMPLETE (102.7s)
+[Wave 1] COMPLETE, total wall time 102.7s

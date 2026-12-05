@@ -1,0 +1,70 @@
+=========================================================================
+Paper 6 Phase 12 Wave 2 (Exp 1): Schwarzschild horizon 76x strong-field gravity
+  canonical D6 subset of E8 -> H3, R_box = 7.50, R_int = 4.50, R_win = 3.80
+  m_0 = 0.05, r_W = 1.00, Lam = 1.20
+=========================================================================
+
+[base] V = 303, E = 1290, mean_coord = 8.515, div = 2.08e-15
+[G1-0a] s = 1.0000: V = 303, S''_0 = -2.080048e-1, S''_TT = -2.018596e-1, N_h = 6.470757e-1
+[G1-0a] Z_grav = +9.496946e-3 (Paper 5 v2.0.1 +9.4969e-3, rel 4.86e-6) -> PASS
+
+[Exp1-A] frozen vs adaptive sphere, Z_grav(W4, k0=0.55)
+[Exp1-A]   s      vol=s^3     V_ada   Z_frz        Z_frz/Z0   c_shear_frz   Z_ada        Z_ada/Z0   c_shear_ada
+[Exp1-A] 1.0000     1.000    303  +9.496946e-3  +1.00000  -6.286149e-4  +9.496946e-3  +1.00000  -6.286149e-4
+[Exp1-A] 1.1278     1.434    403  +1.662917e-2  +1.75100  -8.461400e-4  +1.376516e-2  +1.44943  -4.643164e-4
+[Exp1-A] 1.2720     2.058    403  +2.037074e-2  +2.14498  -1.012454e-3  +2.194744e-3  +0.23110  -4.824754e-4
+[Exp1-A] 1.4346     2.953    303  +2.058612e-2  +2.16766  -1.043984e-3  +7.252887e-3  +0.76371  -8.505264e-4
+[Exp1-A] 1.5279     3.567    375  +1.976909e-2  +2.08163  -1.008439e-3  +5.525652e-3  +0.58183  -4.391906e-4
+[Exp1-A] 1.6180     4.236    303  +1.867517e-2  +1.96644  -9.495590e-4  +9.495308e-3  +0.99983  -6.286240e-4
+[Exp1-A] 4.0000    64.000    375  +2.421804e-3  +0.25501  -2.972836e-5  +5.523714e-3  +0.58163  -4.391911e-4
+[Exp1-A] 4.2361    76.015    303  +2.057699e-3  +0.21667  -2.238206e-5  +9.497598e-3  +1.00007  -6.286122e-4
+
+[G1-0b] s_H = 4.0000 (64x volume): V_ada = 375, div = 1.97e-15, hermiticity = 1.11e-16, G2b-5 ||grad gamma|| = 3.93e-13 -> PASS
+[G1-0c] s_H = 4.0000 (V 375) vs s_red = 1.527864 (V 375): rel Z = 3.64e-6; s* = phi^3 (V 303) vs s = 1 (V 303): rel Z = 1.34e-5 -> PASS
+[G1-0c] note: the point sets are Pisot-equivalent (same V); the residual is the fixed-W4-window / TT normalisation non-covariance, not a geometry error
+
+[Exp1-A2] s_H = 4.0000 k0 flatness (adaptive sphere):
+[Exp1-A2]   k0 = 0.35: Z_grav = +5.557857e-3, N_h = 2.619839e-1
+[Exp1-A2]   k0 = 0.55: Z_grav = +5.523714e-3, N_h = 6.469399e-1
+[Exp1-A2]   k0 = 0.75: Z_grav = +5.477863e-3, N_h = 1.202987e0
+[Exp1-A2] 8-direction Z_grav at s_H: mean = +5.463888e-3, CV = 2.2692% (min +5.278594e-3, max +5.614508e-3)
+
+[Exp1-B] adaptive window-shape gravity stiffness (Sphere / RTC / Icosa):
+[Exp1-B] --- Sphere (h_unit = 0.800000) ---
+[Exp1-B]   s = 1.0000: V =  303, Z_grav = +9.496946e-3, Z/Z(1) = +1.00000, c_shear = -6.286149e-4
+[Exp1-B]   s = 1.1278: V =  403, Z_grav = +1.376516e-2, Z/Z(1) = +1.44943, c_shear = -4.643164e-4
+[Exp1-B]   s = 1.2720: V =  403, Z_grav = +2.194744e-3, Z/Z(1) = +0.23110, c_shear = -4.824754e-4
+[Exp1-B]   s = 1.4346: V =  303, Z_grav = +7.252887e-3, Z/Z(1) = +0.76371, c_shear = -8.505264e-4
+[Exp1-B]   s = 1.5279: V =  375, Z_grav = +5.525652e-3, Z/Z(1) = +0.58183, c_shear = -4.391906e-4
+[Exp1-B]   s = 1.6180: V =  303, Z_grav = +9.495308e-3, Z/Z(1) = +0.99983, c_shear = -6.286240e-4
+[Exp1-B]   Sphere peak-to-peak = 121.8330% (min +2.194744e-3, max +1.376516e-2)
+[Exp1-B] --- RTC (h_unit = 0.768712) ---
+[Exp1-B]   s = 1.0000: V =  303, Z_grav = +9.506376e-3, Z/Z(1) = +1.00000, c_shear = -6.307273e-4
+[Exp1-B]   s = 1.1278: V =  403, Z_grav = +1.376516e-2, Z/Z(1) = +1.44799, c_shear = -4.643164e-4
+[Exp1-B]   s = 1.2720: V =  373, Z_grav = +1.866121e-2, Z/Z(1) = +1.96302, c_shear = -5.011360e-4
+[Exp1-B]   s = 1.4346: V =  315, Z_grav = +7.674158e-3, Z/Z(1) = +0.80726, c_shear = -8.669844e-4
+[Exp1-B]   s = 1.5279: V =  375, Z_grav = +5.525735e-3, Z/Z(1) = +0.58127, c_shear = -4.391908e-4
+[Exp1-B]   s = 1.6180: V =  303, Z_grav = +9.505154e-3, Z/Z(1) = +0.99987, c_shear = -6.307369e-4
+[Exp1-B]   RTC peak-to-peak = 138.1755% (min +5.525735e-3, max +1.866121e-2)
+[Exp1-B] --- Icosa (h_unit = 0.751461) ---
+[Exp1-B]   s = 1.0000: V =  303, Z_grav = +9.506637e-3, Z/Z(1) = +1.00000, c_shear = -6.307279e-4
+[Exp1-B]   s = 1.1278: V =  403, Z_grav = +1.376508e-2, Z/Z(1) = +1.44794, c_shear = -4.643162e-4
+[Exp1-B]   s = 1.2720: V =  475, Z_grav = +1.399645e-3, Z/Z(1) = +0.14723, c_shear = -4.781080e-4
+[Exp1-B]   s = 1.4346: V =  315, Z_grav = +7.685713e-3, Z/Z(1) = +0.80846, c_shear = -8.678296e-4
+[Exp1-B]   s = 1.5279: V =  315, Z_grav = +1.027772e-2, Z/Z(1) = +1.08111, c_shear = -8.100012e-4
+[Exp1-B]   s = 1.6180: V =  303, Z_grav = +9.505154e-3, Z/Z(1) = +0.99984, c_shear = -6.307369e-4
+[Exp1-B]   Icosa peak-to-peak = 130.0716% (min +1.399645e-3, max +1.376508e-2)
+[Exp1-B] --- Dodeca (h_unit = 0.728363) ---
+[Exp1-B]   s = 1.0000: V =  423, Z_grav = +9.070266e-3, Z/Z(1) = +1.00000, c_shear = -5.830518e-4
+[Exp1-B]   s = 1.1278: V =  343, Z_grav = +1.591832e-2, Z/Z(1) = +1.75500, c_shear = -6.241770e-4
+[Exp1-B]   s = 1.2720: V =  423, Z_grav = +2.561515e-3, Z/Z(1) = +0.28241, c_shear = -5.095144e-4
+[Exp1-B]   s = 1.4346: V =  243, Z_grav = +7.333116e-3, Z/Z(1) = +0.80848, c_shear = -8.990615e-4
+[Exp1-B]   s = 1.5279: V =  363, Z_grav = +3.139596e-3, Z/Z(1) = +0.34614, c_shear = -3.912396e-4
+[Exp1-B]   s = 1.6180: V =  423, Z_grav = +9.069064e-3, Z/Z(1) = +0.99987, c_shear = -5.830597e-4
+[Exp1-B]   Dodeca peak-to-peak = 147.2592% (min +2.561515e-3, max +1.591832e-2)
+
+[Exp1-C] real-space inhomogeneous Schwarzschild throat (r_H = 12, x_BH = (0,0,-5)):
+[Exp1-C] Frozen (flat w0 = 0.80): n = 277, V_proper min/med/max = 4.5650e0 / 1.2465e1 / 5.6178e1, max/min = 12.306, CV = 67.93%
+[Exp1-C] Adaptive (w(x) = w0 Psi^2): n = 5284, V_proper min/med/max = 5.9258e-1 / 9.8565e-1 / 2.9375e1, max/min = 49.571, CV = 158.92%
+
+[Wave 2] COMPLETE, total wall time 1474.9s

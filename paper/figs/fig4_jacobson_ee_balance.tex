@@ -1,0 +1,75 @@
+\documentclass[border={6pt 6pt 10pt 6pt}]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\definecolor{cE8}{RGB}{20,90,160}
+\definecolor{cZ3}{RGB}{190,60,40}
+\definecolor{cGr}{RGB}{30,130,80}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=2.1cm},
+  width=7.2cm, height=5.8cm,
+  tick label style={font=\scriptsize}, label style={font=\small},
+  title style={font=\small},
+  legend style={font=\tiny, draw=gray!40, fill=white, fill opacity=0.94,
+                text opacity=1, cells={anchor=west}},
+  grid=major, grid style={gray!20},
+]
+\nextgroupplot[
+  title={(a) Per-radius $\gamma_J(R_{\mathrm{ent}})$ (unlocked vs.~$V_A$-locked)},
+  xlabel={entangling sphere radius $R_{\mathrm{ent}}$},
+  ylabel={5-point slope $\gamma_J \pm \mathrm{SE}_{\mathrm{jack}}$},
+  xmin=1.72, xmax=2.28, ymin=-0.55, ymax=1.78,
+  xtick={1.80,1.90,2.00,2.10,2.20},
+  legend pos=south east,
+]
+\addplot[color=cE8, mark=*, mark size=2.4pt, thick,
+  error bars/.cd, y dir=both, y explicit] coordinates {
+  (1.80,1.3585) +- (0,0.2250)
+  (1.90,1.2356) +- (0,0.2633)
+  (2.00,1.2248) +- (0,0.1686)
+  (2.10,1.1059) +- (0,0.1541)
+  (2.20,1.1694) +- (0,0.1193) };
+\addlegendentry{Adaptive $V_A$-locked}
+\addplot[color=cZ3, mark=square*, mark size=2.0pt, thick, dashed,
+  error bars/.cd, y dir=both, y explicit] coordinates {
+  (1.80,-0.0444) +- (0,0.3857)
+  (1.90,0.7598) +- (0,0.2817)
+  (2.00,0.4700) +- (0,0.3990)
+  (2.10,0.8702) +- (0,0.3464)
+  (2.20,0.7853) +- (0,0.1804) };
+\addlegendentry{Adaptive unlocked}
+\addplot[color=cGr, thick, dashdotted, domain=1.72:2.28] {1.0};
+\addlegendentry{Jacobson target ($+1.00$)}
+\addplot[color=black!45, dotted, domain=1.72:2.28] {0.0};
+
+\nextgroupplot[
+  title={(b) Dual-locked wall scan ($R_{\mathrm{ent}} = 2.00$)},
+  xlabel={outer cavity radius $R_{\mathrm{int}}$},
+  ylabel={$V_A$-locked slope $\gamma_J \pm \mathrm{SE}_{\mathrm{jack}}$},
+  xtick={3.50,4.00,4.40},
+  xmin=3.35, xmax=4.58, ymin=-1.15, ymax=1.88,
+  legend style={at={(0.04,0.52)}, anchor=west},
+]
+\addplot[color=cE8, mark=*, mark size=2.5pt, thick,
+  error bars/.cd, y dir=both, y explicit] coordinates {
+  (3.50,1.4575) +- (0,0.1732)
+  (4.00,1.2248) +- (0,0.1686)
+  (4.40,1.1568) +- (0,0.1648) };
+\addlegendentry{Adaptive $V_A$-locked}
+\addplot[color=cZ3, mark=square*, mark size=2.3pt, thick, dashed,
+  error bars/.cd, y dir=both, y explicit] coordinates {
+  (3.50,-0.3003) +- (0,0.1477)
+  (4.00,-0.5741) +- (0,0.1459)
+  (4.40,-0.6730) +- (0,0.1469) };
+\addlegendentry{Frozen $V_A$-locked}
+\addplot[color=cGr, thick, dashdotted, domain=3.35:4.58] {1.0};
+\addlegendentry{Target ($+1.00$)}
+\addplot[color=black!45, dotted, domain=3.35:4.58] {0.0};
+\node[font=\tiny, anchor=south east, color=cE8] at (axis cs:4.53,1.35) {$+1.16\pm 0.16$};
+\node[font=\tiny, anchor=north east, color=cZ3] at (axis cs:4.53,-0.84) {$-0.67\pm 0.15$};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,687 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{cite}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\-\do\/\do\=}
+\makeatother
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\Ih}{I_h}
+\newcommand{\Oh}{O_h}
+\newcommand{\Zphi}{\mathbb{Z}[\phi]}
+\newcommand{\aeff}{a_{\mathrm{eff}}}
+\newcommand{\ZB}{Z_B}
+\newcommand{\ZE}{Z_E}
+\newcommand{\Zgrav}{Z_{\mathrm{grav}}}
+\newcommand{\Zgravwave}{Z_{\mathrm{grav}}^{\mathrm{wave}}}
+\newcommand{\Sspec}{S_{\mathrm{spec}}}
+\newcommand{\Uspin}{U_{\mathrm{spin}}}
+\newcommand{\Vtilde}{\widetilde{V}}
+\newcommand{\etadiff}{\eta_{\mathrm{diff}}}
+\newcommand{\cEM}{c_{\mathrm{EM}}}
+\newcommand{\Epar}{\mathcal{M}_\parallel}
+\newcommand{\Eperp}{E_\perp}
+\newcommand{\Wperp}{\mathcal{W}_\perp}
+\newcommand{\gammaJ}{\gamma_J}
+
+\title{\textbf{Adaptive Contravariant Projection, Discrete Metric-Automorphism Tori, and Strong-Field Regularization Audits on Cut-and-Project Icosahedral Quasicrystals}}
+
+\author{
+Yen-Fu Chen\thanks{Corresponding author: \texttt{dev@jecision.com}. ORCID: \texttt{0009-0007-5349-6846}.} \\
+\textit{Jecision Co., Ltd.}
+}
+
+\date{December 5, 2026}
+
+\sloppy
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Fixed-vertex $3\mathrm{D}$ lattices develop a one-loop bulk elastic shear modulus and, under spatial-only Wilson regularization, break $4\mathrm{D}$ $SO(4)$ symmetry identically on cubic ($\mathbb{Z}^3$) and icosahedral ($D_6 \to H_3$) meshes ($\cEM^2 = \ZB/\ZE \approx 1.52\text{--}1.82$; Paper~5). Here we audit an adaptive contravariant cut-and-project regulator---reinterpreting quasicrystal phason strain as an inverse-metric window $\lVert g^{-1/2}(\mathbf{x})(\mathbf{x}_\perp - \mathbf{c}_\perp)\rVert \le w_0$ ($\det g^{1/2}\det g^{-1/2}\equiv 1$) that recruits vertices from $\Eperp$ to keep proper cell volumes $O(1)$---via five zero-dependency Rust engines with machine-precision gates:
+(i) \textbf{Metric-automorphism tori}: Under the F-type $D_6 \to H_3$ scheme, diagonal stretches $\mathrm{diag}(\phi^{k_1},\phi^{k_2},\phi^{k_3})$ lift to unimodular $GL(6,\mathbb{Z})$ lattice equivariances iff $k_1\equiv k_2\equiv k_3\pmod 3$ ($\Gamma_{\mathrm{diag}}(D_6)\cong\mathbb{Z}^3$, conformal period $\ln\phi$, $3\times$ finer than ambient $\mathbb{Z}^6$), verified to $\le 4.97\times 10^{-16}$ with spectral invariance $\le 1.63\times 10^{-14}$. On $E_8^{(1)}=\mathrm{Glue}_{\mathbb{Z}_2^2}(D_6\oplus D_2)$ (factor label, not affine), coupling to the improper hyperbolic boost $M_+^{(D_2)}$ ($\det=-1$) stabilizes $E_8^{(1)}$ iff $k_0\equiv k_1\equiv k_2\equiv k_3\pmod 3$, proven via synchronous glue-coset $3$-cycles and audited across all $3^4=81$ mod-$3$ classes ($3$ pass $240/240$, $78$ fail).
+(ii) \textbf{Window-dependent $\ln\phi$-DSI and T1 boundary}: Intra-period phason averages exhibit volume-persistent ($4.21\%\to 4.38\%$) $\ln\phi$-DSI traced to $2w_0=1.600<\phi$; among four equal-volume $\Ih$ shapes, the icosahedron cuts $\langle\mathrm{diag}/\mathrm{vol}\rangle$ DSI to $0.825\%$ (vs.~sphere $4.32\%$) but worsens coordination ($6.87\%$ vs.~$2.20\%$) and origin $\Zgrav$ peak-to-peak variation ($130.1\%$ vs.~$121.8\%$). Pure $3\mathrm{D}$ T1 flips do not relax intra-period shear, and non-decoupling $\ln\phi$-DSI leaves weak-field Collins/PPN fine-tuning open.
+(iii) \textbf{Strong-field Schwarzschild horizon and throat audits}: At the isotropic horizon $s_H=4.000$ ($64\times$ volume), single-phase origin $\Zgrav$ drops to $0.582\times$ ($-41.8\%$, shell jump $V=303\to 375$) while maintaining $\nabla_i\gamma^j\le 3.93\times 10^{-13}$, six-point $k_0$-flatness $1.67\%$, and $8$-dir CV $2.27\%$; four off-origin phason shifts yield $0.979\pm 0.141$ ($-2.1\%$), whereas $s_*=\phi^3$ ($76\times$, $1.00007\times$ vs.~frozen $-78.3\%$) is a Pisot self-similarity point. Flat-space ($s=1$) scaling across one $D_6$ point-set inflation generation ($R_{\mathrm{int}}=3.00\to 4.86=3.00\phi$, $V=133\to 525$, actual volume $\times 3.95$ vs.~nominal $\phi^3=4.24$) drifts $-26.1\%$ over $3.00\to 4.50$ before stabilizing at $-0.14\%$ in the final step $4.50\to 4.86$ ($8$-dir CV $0.84\%\text{--}1.97\%$; direct $s_H$ scaling remains open). On inhomogeneous throats, DEC weights stay strictly positive ($\mathrm{neg}\star_0=\mathrm{neg}\star_1=0$, $\max/\min\star_1=1{,}821$), proper volumes compress from frozen median $12.465$ to $0.9675$ (CV $20.7\%$ vs.~$67.9\%$), and covariant vacuum density $\omega_{\mathrm{loc}}$ ($r_H=8$, $V=784$) lifts median $1.82\times$ ($0.255\to 0.464$) and minimum $2.62\times$ ($0.064\to 0.166$) with $49.7\%$ spatial CV.
+(iv) \textbf{Tuned discrete-time cavity crossing}: Symmetric Euclidean time discretization ($4^4$ symmetry identity $6.22\times 10^{-15}$, BZ-clamp independence $\le 1.8\times 10^{-9}$) crosses $\cEM^2=1$ at $a_\tau^*=1.2591$ ($D_6$) and $1.1150$ ($\mathbb{Z}^3$) while preserving $16$-dir $\Ih$ suppression ($26{,}821\times$ in $\ZB$, $82.4\times$ in $\ZE$); a $9$-point $(\Lambda,k_0)$ multi-parameter scan shows a $<0.7\%$ IR plateau ($\Lambda\le 1.20$) followed by a $+6.5\%$ UV rise at $\Lambda=1.50$ near $2/a_\tau^*=1.588$, establishing a $\Lambda$-matched cavity crossing rather than a universal $SO(4)$ repair.
+(v) \textbf{Fixed-proper-volume $2\mathrm{D}$ entanglement audit}: A $1$-hop conformal operator (exact for constant $\Omega_0$ to $\le 8.66\times 10^{-15}$; variable-$\Omega$ Rayleigh order $p=0.85\to 2.36$ from coarse to fine grids) separates Adaptive from Frozen across all radii and wall distances ($R_{\mathrm{int}}\in\{3.50,4.00,4.40\}$). Locking actual Voronoi proper volume $\sum_{u\in A}\Vtilde_u$ removes a $-3.50\%$ to $+2.29\%$ proxy drift, shifting unlocked Adaptive ($+0.603$, $25$-pt $R^2=0.703$) to $+1.458\to +1.225\to +1.157\pm 0.165$ ($R_{\mathrm{int}}=3.50\to 4.40$, $R^2=0.979$; $+1.106\pm 0.154$ at $R_{\mathrm{ent}}=2.10$) versus volume-locked Frozen ($-0.300\to -0.673\pm 0.147$, $8.3\sigma$ separated), leaving asymptotic $\gammaJ\to +1.000$ at $R_{\mathrm{ent}}\gg 2a$ open.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+In a four-paper computational program on three-dimensional cut-and-project icosahedral quasicrystals ($D_6 \subset E_8 \to H_3$, point group $\Ih = A_5 \times \mathbb{Z}_2$), we investigated strictly positive circumcentric Voronoi--Delaunay discrete exterior calculus (DEC)~\cite{Hirani2003,Paper2}, conforming $P_1 \to \text{Schl\"afli}$ Regge gravity and GW250114 near-horizon echo screening~\cite{Paper3A}, real-space multi-spin entanglement area laws and curved Schwarzschild heat-kernel universality~\cite{Paper3B}, and an exact one-loop spectral-action symmetry classification~\cite{Paper5}. Paper~5 exposed two sharp obstructions of any \emph{fixed-vertex} $3\mathrm{D}$ spatial lattice at one loop:
+\begin{enumerate}
+    \item \textbf{Fixed-vertex diffeomorphism breaking and strong-field tearing}: Holding $3\mathrm{D}$ vertices fixed while deforming $g_{ij}(\mathbf{x})$ turns the lattice into an elastic solid with relevant bulk shear modulus ($\etadiff \sim 6\text{--}6{,}755$), although $\Ih$ reduces the full $\mathrm{Sym}^2(\mathbb{R}^3)$ quadratic mass counterterm count from $3$ ($\Oh$) to the continuous $SO(3)$ count of $2$ ($A_g \oplus H_g$). Under large cosmological expansion or near a Schwarzschild horizon (where isotropic spatial volume expands by $\Psi_H^6 = 64\times$), a fixed-vertex mesh is severely torn and its UV cutoff drifts out of the spectral band.
+    \item \textbf{Spatial-only Wilson $SO(4)$ breaking ($\cEM^2 \neq 1$)}: Discretizing $3\mathrm{D}$ space with a Wilson--Dirac term~\cite{Wilson1974} while keeping Euclidean time $\tau$ continuous explicitly breaks $4\mathrm{D}$ $SO(4)$ symmetry identically on both $D_6 \to H_3$ and $\mathbb{Z}^3$, generating a regularization artifact $\cEM^2 = \ZB/\ZE \approx 1.52\text{--}1.82$ that $\Ih$ spatial symmetry alone cannot protect~\cite{Collins2004,Paper5}.
+\end{enumerate}
+
+\paragraph{Adaptive Contravariant Projection and Relation to Quasicrystal Elasticity.}
+Cut-and-project quasicrystals~\cite{Elser1985,KatzDuneau1986,Senechal1995,BaakeGrimm2013} possess an internal-space degree of freedom absent from periodic lattices: the $3\mathrm{D}$ vertices in physical space $\Epar$ are selected from a fixed higher-dimensional parent lattice ($D_6 \subset E_8^{(1)} \subset \mathbb{R}^8$) by an acceptance window $\Wperp$ in the orthogonal internal space $\Eperp$. In condensed-matter quasicrystal elasticity~\cite{Levine1985,Lubensky1985,Socolar1986}, uniform or spatially varying deformations of the projection strip and acceptance window encode \emph{phason strain} alongside physical phonon strain. Here we repurpose this kinematic mechanism as an \emph{adaptive gravitational regulator}: holding the parent lattice fixed and applying the \emph{inverse} metric $g^{-1/2}(\mathbf{x})$ to the internal acceptance window,
+\begin{equation}
+\Wperp[g](\mathbf{x}) \equiv \left\{\mathbf{x}_\perp \in \Eperp \;:\; \left\lVert g^{-1/2}(\mathbf{x})\,\big(\mathbf{x}_\perp - \mathbf{c}_\perp\big) \right\rVert \le w_0 \right\},
+\label{eq:contravariant_window}
+\end{equation}
+satisfies the kinematic phase-space volume identity $\det g^{1/2}\cdot \det g^{-1/2} \equiv 1$. The non-trivial physics does not reside in this algebraic identity itself, but in two concrete questions for finite curved meshes: (a) how gradient corrections, Voronoi/DEC positivity, and one-loop spectral-action observables behave when $g(\mathbf{x})$ varies spatially across a black-hole throat; and (b) which exact discrete metric-automorphism symmetries and one-loop regularities emerge on the $D_6 \to H_3$ F-type embedding versus an equal-density $\mathbb{Z}^3$ control. (Note that Eq.~\eqref{eq:contravariant_window} is tested here for diagonal and conformal metrics; general non-diagonal/rotated metric fields and internal-window rotations remain untested.)
+
+This paper executes a systematic five-engine numerical and algebraic audit of adaptive contravariant projection across strong-field Schwarzschild horizons, $4\mathrm{D}$ discrete Euclidean time, and Jacobson's (1995/2015) fixed-proper-volume $2\mathrm{D}$ entanglement equilibrium~\cite{Jacobson1995,Jacobson2015}.
+
+\paragraph{Explicit Scope and Non-Claims.}
+To maintain strict calibration between numerical evidence and physical claims, we state six explicit boundaries up front:
+\begin{enumerate}
+    \item \textbf{Weak-field Collins/PPN fine-tuning is NOT resolved by $T^3 / T^4$ subtraction}: Although $\Gamma_{\mathrm{diag}}(D_6) \cong \mathbb{Z}^3$ and $\Gamma_{\mathrm{diag}}(E_8^{(1)}) \cong \mathbb{Z}^4$ fold unbounded diagonal stretches onto compact tori with exact Pisot self-similarity, intra-period $\ln\phi$-periodic DSI ripples ($\sim 4\%$, cf.~\cite{Sornette1998}) do \emph{not} decouple as power-law irrelevant operators as $a \to 0$, and bounded zero-order subtraction on $T^3$ is not proven to preserve diffeomorphism Ward identities. Because experimental PPN ($\alpha_1 \lesssim 4\times 10^{-5}$, $\alpha_2 \lesssim 4\times 10^{-9}$)~\cite{Will2014} and gravity-SME ($\bar{s}^{\mu\nu} \lesssim 10^{-8}\text{--}10^{-11}$)~\cite{KosteleckyRussell2011} bounds require $7\text{--}10$ orders of magnitude IR suppression (the Collins fine-tuning problem~\cite{Collins2004}), the present construction is audited as a \emph{strong-field lattice regulator}, not a weak-field solution to Lorentz/diffeomorphism protection.
+    \item \textbf{Bulk Wilson-regulator amplitude inherited from Paper~5}: As established in Paper~5~\cite{Paper5}, the $\sim 0.53\times$ continuum suppression of $\Zgrav$ at $\Lambda a = 1.20, m_0 = 0.05, r_W = 1.0$ is overwhelmingly ($\gtrsim 92\%$) a bulk Wilson-regulator cutoff artifact with no physical predictive status. We therefore waive absolute continuum $G_N$ normalization claims and report relative Frozen vs.~Adaptive and flat vs.~horizon ratios (distinguishing shape stability from amplitude shifts), explicitly labeling $\phi^3$ revival as a Pisot regulator self-similarity point.
+    \item \textbf{Tuned cavity crossing of $\cEM^2 = 1$, not universal $SO(4)$ restoration}: In Section~\ref{sec:cem2}, the $4^4$ torus value $\cEM^2 = 1.000000000000$ ($6.22\times 10^{-15}$) is a $y\leftrightarrow\tau$ implementation symmetry identity. On the finite cavity, $a_\tau^* = 1.2591$ ($D_6$) achieves a $< 0.7\%$ IR plateau across $\Lambda \in [0.90, 1.20]$ and $k_0 \in [0.35, 0.75]$, but drifts $+6.5\%$ at $\Lambda = 1.50$ near the temporal doubler threshold $2/a_\tau^* = 1.588$; it is therefore a $\Lambda$-matched cavity crossing, not a continuum $a \to 0$ $SO(4)$ proof.
+    \item \textbf{Jacobson $\gammaJ = +1.000$ remains open}: Section~\ref{sec:jacobson} establishes a robust, volume-locked sign separation between Adaptive ($+1.157 \pm 0.165$ at $R_{\mathrm{int}} = 4.40$, $R^2 = 0.979$) and sign-flipped Frozen ($-0.673 \pm 0.147$, $8.3\sigma$ apart). Because the entangling balls contain only $24\text{--}45$ vertices ($R_{\mathrm{ent}} \approx 2a$, smaller than one inflation step), asymptotic convergence $\gammaJ \to +1.000$ at $R_{\mathrm{ent}} \gg 2a$ is explicitly left \emph{open}.
+    \item \textbf{Variable-$N[g]$ Hilbert space and field-dependent cutoff}: Recruiting vertices from $\Eperp$ makes the Hilbert-space dimension $4 N[g]$ and local cutoff field-dependent (e.g.~$277 \to 5{,}284$ across the throat). Defining a consistent quantum path-integral measure $\mathcal{D}g$, field-dependent cutoff Ward identities, and variable-DOF renormalization group flows remains a foundational open problem discussed in Section~\ref{sec:conclusions}.
+    \item \textbf{Kinematic $E_8^{(1)} = D_6 \oplus D_2$ factorization vs.~Lorentzian dynamics}: Section~\ref{sec:tori} proves the exact glue-code set-stabilization and $81$-class mod-$3$ locking algebraically and exhaustively; constructing a full $(3+1)\mathrm{D}$ dynamical Lorentzian field theory on the glued complex is left to future work.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Complete inventory of the five zero-dependency Rust engines in Paper~6 (Phase~12, all compiling cleanly with \texttt{rustc -O} at $0$ errors and $0$ warnings; archived in \texttt{src/phase12/}).}
+\label{tab:p6_inventory}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Tag & Engine (\texttt{src/phase12/}) & Core Verification Target & Key Gate Residual & Runtime & Verdict \\
+\midrule
+\texttt{Exp 0 / G0-2} & \texttt{e8\_paper6\_exp0\_pisot\_phason\_smoke.rs} & $D_6$ rank-$3$ $T^3$ theorem, DSI, T1 shear & $\max|\Delta x| \le 4.97\times 10^{-16}$, topo $0$ & $571 / 150\,\mathrm{s}$ & \textbf{PASS} \\
+\texttt{Exp 2A / 3A}  & \texttt{e8\_paper6\_wave1\_e8\_d6d2\_and\_window\_dsi.rs} & $E_8^{(1)}=D_6\oplus D_2$ $81$-class + 4 shapes & $3/81$ pass $240/240$ ($\le 3.55\times 10^{-15}$) & $164 / 0.2\,\mathrm{s}$ & \textbf{PASS} \\
+\texttt{Exp 1}        & \texttt{e8\_paper6\_wave2\_exp1\_horizon\_gravity.rs} & $64\times/76\times$ $\Zgrav$, phason, $D_6$-gen, throat & \texttt{G2b-5} $\le 1.97\times 10^{-12}$; $\mathrm{neg}\star=0$ & $1475/175/654\,\mathrm{s}$ & \textbf{PASS} \\
+\texttt{Exp 2B}       & \texttt{e8\_paper6\_wave3\_cem2\_and\_jacobson\_ee.rs} & $4\mathrm{D}$ $c_{\mathrm{EM}}^2$ crossing, 9-pt, clamp, 16-dir & $4^4$ $6.22\times 10^{-15}$; clamp $\le 1.8\times 10^{-9}$ & $2733/1795\,\mathrm{s}$ & \textbf{PASS} \\
+\texttt{Exp 3B}       & \texttt{e8\_paper6\_wave3\_exp3b\_jacobson\_ee.rs} & $1$-hop LB Rayleigh, $V_A$-lock, 3-wall scan & \texttt{G3-2e} $\le 8.66\times 10^{-15}$; $p=0.85{\to}2.36$ & $271/1511/1436\,\mathrm{s}$ & \textbf{PASS} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+% ============================================================================
+\section{Discrete Metric-Automorphism Tori: $D_6$ ($T^3$) and $E_8^{(1)} = D_6 \oplus_{\mathbb{Z}_2^2} D_2$ ($T^4$)}
+\label{sec:tori}
+% ============================================================================
+
+\subsection{Rank-3 Spatial Metric-Equivariance Theorem on the F-Type $D_6 \to H_3$ Scheme}
+
+Recall from Paper~2~\cite{Paper2} that in the specific F-type cut-and-project basis used throughout Papers~2--5, every site $n \in D_6 = \{n \in \mathbb{Z}^6 : \sum_{k=0}^5 n_k \in 2\mathbb{Z}\}$ projects onto $\mathbb{R}^6 = \Epar \oplus \Eperp$ via three $\Zphi$ coordinate pairs
+\begin{equation}
+x_{\parallel,\alpha}(n) = \tfrac{1}{2}(a_\alpha + b_\alpha\phi), \qquad
+x_{\perp,\alpha}(n) = \tfrac{1}{2}(a_\alpha + b_\alpha\bar\phi), \qquad \alpha \in \{x, y, z\},
+\label{eq:d6_blocks}
+\end{equation}
+with the cyclic pairing
+\begin{equation}
+a_x = n_0 - n_1,\; b_x = n_4 + n_5,\qquad
+a_y = n_2 - n_3,\; b_y = n_0 + n_1,\qquad
+a_z = n_4 - n_5,\; b_z = n_2 + n_3,
+\label{eq:ab_pairing}
+\end{equation}
+rescaled to unit asymptotic density by $a_0 = [\frac{16\pi}{15\sqrt{5}} w_0^3]^{-1/3} = 1.09230$ at canonical $w_0 = 0.80$. We emphasize explicitly that Theorem~1 below is a property of this specific F-type cut-and-project scheme Eq.~\eqref{eq:ab_pairing}; changing to a P-type ($\mathbb{Z}^6$) or I-type embedding or permuting the $(n_k) \to (a_\alpha, b_\alpha)$ pairing alters the congruence group.
+
+For any triple of integers $(k_1, k_2, k_3) \in \mathbb{Z}^3$, let $F_k$ be the bidirectional Fibonacci sequence ($F_0 = 0, F_1 = 1, F_{k+1} = F_k + F_{k-1}$, $F_{-k} = (-1)^{k+1} F_k$), and define the block-diagonal integer map $M_{k_1,k_2,k_3} = \mathrm{diag}(M_{k_1}, M_{k_2}, M_{k_3})$ acting on $(a_\alpha, b_\alpha)^{\mathsf{T}}$ by
+\begin{equation}
+M_k = \begin{pmatrix} F_{k-1} & F_k \\ F_k & F_{k+1} \end{pmatrix}, \qquad
+\det(M_k) = F_{k-1} F_{k+1} - F_k^2 = (-1)^k \quad (\text{Cassini's identity}).
+\label{eq:mk_matrix}
+\end{equation}
+Because $(a_\alpha + b_\alpha\phi)\phi^{k_\alpha} = (a'_\alpha + b'_\alpha\phi)$ and Galois conjugation gives $(a_\alpha + b_\alpha\bar\phi)\bar\phi^{k_\alpha} = (a'_\alpha + b'_\alpha\bar\phi)$ with $\bar\phi^{k_\alpha} = (-1)^{k_\alpha}\phi^{-k_\alpha}$, $M_{k_1,k_2,k_3}$ acts on $\Epar \oplus \Eperp$ as a \emph{non-isometric} $GL(6,\mathbb{Z})$ map (eigenvalues $\phi^{k_\alpha} > 1$ for $k_\alpha > 0$, outside the finite Weyl isometry group $O(D_6)$) that intertwines the physical stretch $g^{1/2} = \mathrm{diag}(\phi^{k_1}, \phi^{k_2}, \phi^{k_3})$ with the contravariant window $\sum_\alpha (\phi^{-k_\alpha} x_{\perp,\alpha})^2 \le w_0^2$.
+
+\paragraph{Theorem 1 (Full-Rank $GL(6,\mathbb{Z})$ Metric Equivariance of the F-Type $D_6$ Scheme).}
+\emph{Under the F-type cut-and-project scheme Eqs.~\eqref{eq:d6_blocks}--\eqref{eq:ab_pairing}, the linear map $M_{k_1,k_2,k_3}$ lifts to a unimodular bijection $M_{k_1,k_2,k_3} \in GL(D_6) \subset GL(6,\mathbb{Z})$ (so that the proper point cloud cut from the stretched metric $g^{1/2} = \mathrm{diag}(\phi^{k_1}, \phi^{k_2}, \phi^{k_3})$ with contravariant window $\lVert g^{-1/2}\mathbf{x}_\perp \rVert \le w_0$ is equivariantly identical to the unstretched base point cloud, with identical Voronoi--Delaunay complex and covariant Dirac spectrum) if and only if}
+\begin{equation}
+k_1 \equiv k_2 \equiv k_3 \pmod 3 \qquad \Longrightarrow \qquad \Gamma_{\mathrm{diag}}(D_6) \cong \mathbb{Z}^3.
+\label{eq:rank3_thm}
+\end{equation}
+\emph{Proof.} Inverting Eq.~\eqref{eq:ab_pairing} yields the unique lift from $(a, b) \in \mathbb{Z}^6$ to $n \in \mathbb{Z}^6$:
+\begin{equation}
+\begin{aligned}
+n_0 &= \tfrac{1}{2}(b_y + a_x), & n_1 &= \tfrac{1}{2}(b_y - a_x),\\
+n_2 &= \tfrac{1}{2}(b_z + a_y), & n_3 &= \tfrac{1}{2}(b_z - a_y),\\
+n_4 &= \tfrac{1}{2}(b_x + a_z), & n_5 &= \tfrac{1}{2}(b_x - a_z),
+\end{aligned}
+\label{eq:ab_lift}
+\end{equation}
+with $\sum_{j=0}^5 n_j = b_x + b_y + b_z$. Therefore, the image of $\mathbb{Z}^6$ under Eq.~\eqref{eq:ab_pairing} is the index-$8$ sublattice $\Lambda_{\mathbb{Z}^6} = \{(a,b) \in \mathbb{Z}^6 : b_x \equiv a_z,\; b_y \equiv a_x,\; b_z \equiv a_y \pmod 2\}$, and imposing $\sum n_j \in 2\mathbb{Z}$ characterizes $D_6$ precisely as the index-$16$ congruence sublattice
+\begin{equation}
+\begin{split}
+\Lambda_{D_6} = \big\{ &(a,b) \in \mathbb{Z}^6 \;:\; b_x \equiv a_z,\;\; b_y \equiv a_x,\;\; b_z \equiv a_y,\\
+& b_x + b_y + b_z \equiv 0 \pmod 2 \big\}.
+\end{split}
+\label{eq:index16}
+\end{equation}
+Reducing modulo $2$ to $\mathbb{F}_2^6 = (\mathbb{F}_2^2)^3$, let $t_\alpha = (a_\alpha, b_\alpha) \bmod 2 \in \mathbb{F}_2^2$. Writing $\sigma(u, v) \equiv (v, u+v)$ for the cyclic $3$-cycle on $\mathbb{F}_2^2 \setminus \{(0,0)\}$ (namely $(1,0) \to (0,1) \to (1,1) \to (1,0)$), the four congruences of Eq.~\eqref{eq:index16} state that $t_x = (a_x, b_x)$, $t_y = (b_x + a_x, a_x) = \sigma^2(t_x)$, and $t_z = (b_x, a_x + b_x) = \sigma(t_x)$; hence the mod-$2$ image $C = \Lambda_{D_6} / 2\mathbb{Z}^6$ consists of $(0,0,0)$ together with the three nonzero elements
+\begin{equation}
+C \setminus \{0\} = \left\{\big(t,\, \sigma^2(t),\, \sigma(t)\big) \;:\; t \in \mathbb{F}_2^2 \setminus \{(0,0)\}\right\}.
+\label{eq:mod2_code}
+\end{equation}
+Since the Fibonacci sequence modulo $2$ has exact Pisano period $\pi(2) = 3$, the matrix $M_k \bmod 2 \in \{I_2, A, A^2\}$ with $A = \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 1 \end{smallmatrix}\bigr) = \sigma$ acts on $\mathbb{F}_2^2 \setminus \{(0,0)\}$ as $\sigma^{k \bmod 3}$. Applying $\mathrm{diag}(M_{k_1}, M_{k_2}, M_{k_3}) \bmod 2$ maps $(t, \sigma^2(t), \sigma(t)) \mapsto (\sigma^{k_1}(t), \sigma^{k_2+2}(t), \sigma^{k_3+1}(t))$, which lies in $C$ for all $t \neq 0$ if and only if $k_1 \equiv k_2 \equiv k_3 \pmod 3$. Because $\Lambda_{D_6}$ contains $2\mathbb{Z}^6$, $M_{k_1,k_2,k_3}(\Lambda_{D_6}) \subseteq \Lambda_{D_6}$ iff $k_1 \equiv k_2 \equiv k_3 \pmod 3$. Finally, by Cassini's identity Eq.~\eqref{eq:mk_matrix}, $\det(M_{k_1,k_2,k_3}) = (-1)^{k_1+k_2+k_3} = \pm 1$; since $M_{k_1,k_2,k_3}$ is an integer unimodular automorphism of $\mathbb{Z}^6$ preserving the finite-index sublattice $\Lambda_{D_6}$ (and its inverse $M_{-k_1,-k_2,-k_3}$ satisfies $-k_1 \equiv -k_2 \equiv -k_3 \pmod 3$), it restricts to a bijection on $\Lambda_{D_6}$, hence lifts via Eq.~\eqref{eq:ab_lift} to a unimodular bijection $M_{k_1,k_2,k_3} \in GL(D_6)$. $\square$
+
+\paragraph{Algebraic remarks and numerical verification.}
+Three structural points should be kept strictly distinct: (i) $\Gamma_{\mathrm{diag}}(D_6)$ is an index-$9$ sublattice of $\mathbb{Z}^3$, spanned by the three basis vectors $(1,1,1)$, $(1,1,-2)$, and $(3,0,0)$ (determinant $-9$), while $(3,-3,0) = -2(1,1,1) - (1,1,-2) + 2(3,0,0)$ is a convenient fourth \emph{test generator}; (ii) on the ambient integer superlattice $\Lambda_{\mathbb{Z}^6}$ under the \emph{same} Eq.~\eqref{eq:ab_pairing} embedding, the condition $b_x + b_y + b_z \equiv 0$ is absent (allowing $(a_x, b_x) = (1,0), (a_y, b_y) = (0,1), (a_z, b_z) = (0,0)$ from $n = e_0$), which requires $M_k \equiv I_2 \pmod 2$, i.e.~$k_1 \equiv k_2 \equiv k_3 \equiv 0 \pmod 3$---hence the $D_6$ conformal period $\Delta\varepsilon = \ln\phi$ is $3\times$ finer than $\Lambda_{\mathbb{Z}^6}$'s $3\ln\phi$ under Eq.~\eqref{eq:ab_pairing}; and (iii) in algebraic number theory, the rank-$3$ diagonal torus orbit in $SL(6,\mathbb{R})/SL(6,\mathbb{Z})$ arises from the unit group of the rank-$3$ \'etale algebra $K^3$ ($K = \mathbb{Q}(\sqrt{5})$, determinant/norm $(-1)^{k_1+k_2+k_3}$, whereas the single-factor norm-$1$ torus $R^1_{K/\mathbb{Q}}\mathbb{G}_m$ has rank~$1$), while the mod-$3$ congruence is an additional arithmetic constraint imposed by the embedding Eq.~\eqref{eq:ab_pairing} rather than by Dirichlet's unit theorem alone.
+
+Engine~\texttt{Exp 0 / G0-2} verifies all four test generators directly without modular reduction ($R_{\mathrm{int}} = 4.00$, $V = 223, E = 930$, Table~\ref{tab:tori_gates}): conformal $(1,1,1)$ ($\Delta\varepsilon = \ln\phi$), $D_6$-exclusive unimodular shear $(1,1,-2)$, and two constant-diagonal ansatz analogies---uniaxial stretch $(3,0,0)$ (analogous to Schwarzschild radial stretching) and planar shear $(3,-3,0)$ ($17.94\times$ axis ratio, analogous to a constant $h_+$ stretch). All four pass $60/60$ $D_6$-root set-stabilization (odd $\mathbb{Z}^6$ $e_0$ returns \texttt{None}), point-cloud equivariance $\max\lvert\Delta x\rvert \le 4.97\times 10^{-16}$, zero mapped edge difference, and Dirac spectral invariance $\mathrm{rel}\lvert\Delta\omega_{\mathrm{core}}\rvert \le 1.63\times 10^{-14}$ (vs.~$86.4\%\text{--}486\%$ breaking on the frozen-1hop control).
+
+\subsection{Glue-Code Decomposition $E_8^{(1)} = \mathrm{Glue}_{\mathbb{Z}_2^2}(D_6 \oplus D_2)$, Algebraic Locking Proof, and Exhaustive $81$-Class Audit}
+
+In Paper~2~\cite{Paper2}, we noted that $D_6^\perp \cap \Lambda_{E_8} = D_2$ carries only $4$ minimal roots and cannot house internal $SU(3)_c$. Using the superscript $(1)$ strictly as a \emph{direct-sum factor label} (not an affine Kac--Moody algebra, whose real roots are infinite), the standard Conway--Sloane glue-code construction~\cite{ConwaySloane1999} (equivalently the Borel--de Siebenthal maximal regular subalgebra $D_6 \oplus A_1 \oplus A_1 \subset E_8$, $248 = (66,1,1)+(1,3,1)+(1,1,3)+(32,2,1)+(32',1,2)+(12,2,2)$) decomposes $E_8^{(1)}$ over the isotropic glue group $H = \{(0,0),(v,v),(s,s),(c,c)\} \cong \mathbb{Z}_2^2$ as
+\begin{equation}
+E_8^{(1)} = (0,0) \;\cup\; (v,v) \;\cup\; (s,s) \;\cup\; (c,c), \qquad
+240 = \underbrace{60}_{D_6} + \underbrace{4}_{D_2} + \underbrace{48}_{(v,v)} + \underbrace{64}_{(s,s)} + \underbrace{64}_{(c,c)}.
+\label{eq:e8_nikulin}
+\end{equation}
+(We note that Nikulin's theorem~\cite{Nikulin1980} governs isometric primitive embeddings, whereas our $M_{k_0;k_1,k_2,k_3} \in GL(8,\mathbb{Z})$ is non-isometric and stabilizes $E_8^{(1)}$ as a lattice set rather than preserving root lengths: e.g.~$M_+^{(D_2)}$ maps the $D_2$ root $(X_6, X_7) = (2,2)$ to $(4,0)$ of squared norm $4$, which is in $E_8$ but not a root.)
+
+On the orthogonal $D_2$ block ($1_\parallel \oplus 1_\perp$ temporal sector), the symmetric matrix $M_+^{(D_2)} = \frac{1}{2}\bigl(\begin{smallmatrix} 3 & 1 \\ 1 & -1 \end{smallmatrix}\bigr)$ has eigenvalues $\phi$ and $\bar\phi = -\phi^{-1}$ and determinant $\det = -1$---making it an \emph{improper hyperbolic boost} (a rapidity-$\ln\phi$ boost composed with a spatial/internal reflection, outside $SO^+(1,1)$).
+
+\paragraph{Proposition 2 (Synchronous Glue-Coset $3$-Cycle Locking on $E_8^{(1)}$).}
+\emph{For $(k_0, k_1, k_2, k_3) \in \mathbb{Z}^4$, the block-diagonal transformation $M_{k_0;k_1,k_2,k_3} \equiv (M_+^{(D_2)})^{k_0} \oplus M_{k_1,k_2,k_3}^{(D_6)}$ stabilizes the lattice $E_8^{(1)}$ ($M(E_8^{(1)}) = E_8^{(1)}$) if and only if $k_0 \equiv k_1 \equiv k_2 \equiv k_3 \pmod 3$.}
+
+\emph{Proof.} First, stabilizing the sublattice $D_6 \oplus D_2$ requires $M_{k_1,k_2,k_3}^{(D_6)}(D_6) = D_6$, which by Theorem~1 forces $k_1 \equiv k_2 \equiv k_3 \equiv k \pmod 3$ (while $(M_+^{(D_2)})^{k_0}$ preserves $D_2$ for all $k_0 \in \mathbb{Z}$). Second, because $M_k$ is non-isometric it does not act as a discriminant-group isometry on $D_6^*$ (which depends on the bilinear form), but it induces a well-defined permutation of the four cosets $\{0, v, s, c\}$ of $(D_6 + \frac{1}{2}\mathbb{Z}^6)/D_6$ (respectively $\{0, v, s, c\}$ for $D_2$): specifically, on doubled integer representatives $g_v = (2,0,0,0,0,0)$ (even, sum $\equiv 2 \pmod 4$), $g_s = (1,1,1,1,1,1)$ (odd, sum $\equiv 2 \pmod 4$), and $g_c = (1,1,1,1,1,-1)$ (odd, sum $\equiv 0 \pmod 4$) for $D_6$---and $(2,0)$, $(1,1)$, $(1,-1)$ respectively for $D_2$---direct multiplication by $M_1^{(D_6)}$ and $M_+^{(D_2)}$ executes the identical \emph{glue-coset $3$-cycle} $v \to c \to s \to v$ (for example, $M_1^{(D_6)}(g_v) = (1,1,1,-1,1,1) \in c$ and $M_+^{(D_2)}(2,0) = (3,1) \in c$; note that this is a coset $3$-cycle rather than $D_4$ triality, which is an isometric $S_3$ outer automorphism). Thus $M_{k_0;k,k,k}$ maps the diagonal glue coset $(v,v) \mapsto (\sigma^{k_0}(v), \sigma^k(v))$, which lies in $H = \{(0,0),(v,v),(s,s),(c,c)\}$ if and only if $\sigma^{k_0} = \sigma^k$, i.e.~$k_0 \equiv k \pmod 3$. By unimodularity ($\det = (-1)^{k_0 + 3k} = \pm 1$), set inclusion implies bijection on $E_8^{(1)}$. $\square$
+
+\paragraph{Exhaustive $3^4 = 81$ residue-class verification (\texttt{--g0-3-all81}, Table~\ref{tab:tori_gates}).}
+Complementing Proposition~2, Engine~\texttt{Exp 2A} exhaustively audits all $3^4 = 81$ mod-$3$ residue classes $(k_0, k_1, k_2, k_3) \in \{0, 1, 2\}^4$ on all $240$ minimal vectors in doubled integer coordinates ($X = 2x \in \mathbb{Z}^8$, $112$ even $+ 128$ odd), verifying $MX \in E_8^{(1)}$ membership without exception:
+\begin{itemize}
+    \item \textbf{Exactly $3/81$ classes PASS}: $(0,0,0,0)$, $(1,1,1,1)$, and $(2,2,2,2)$ stabilize all $240/240$ vectors ($64/64$ in $(0,0)$ plus $176/176$ glue vectors, projection error $\le 3.55\times 10^{-15}$), with $(1,1,1,1)$ permuting the four cosets strictly via the glue-coset $3$-cycle $(v,v)\to(c,c)\to(s,s)\to(v,v)$.
+    \item \textbf{All $78/81$ mismatched classes FAIL} in an exact algebraic partition $3 + 6 + 18 + 54 = 81$: $6$ classes with $k_1 \equiv k_2 \equiv k_3 \not\equiv k_0$ pass $(0,0)$ $64/64$ (trivial sublattice preservation, not locking) but fail all $0/176$ glue vectors; $18$ classes with exactly two spatial indices matching $k_0$ pass $(16/64, 48/176)$; and $54$ classes pass $(16/64, 0/176)$.
+\end{itemize}
+Among the passing transformations, constant-diagonal ansatz analogies include $(-3; 3,0,0)$ (sharing the algebraic property $|g_{tt}g_{rr}| = 1$ of Schwarzschild curvature coordinates, though not a Schwarzschild metric in isotropic coordinates where $|g_{tt}g_{rr}| = (1-u^2)^2 \neq 1$ and angular components differ from $1$) and $(0; 3,-3,0)$ (planar diagonal stretch).
+
+\begin{table}[t]
+\centering
+\caption{Exact machine-precision verification of the rank-$3$ $D_6$ spatial torus $T^3$ (\texttt{Exp 0 / G0-1, G0-2}, $V = 223, E = 930$) and the rank-$4$ $E_8^{(1)} = \mathrm{Glue}_{\mathbb{Z}_2^2}(D_6 \oplus D_2)$ lattice set-stabilization (\texttt{Exp 2A / G0-3} \& \texttt{--g0-3-all81}, all $3^4 = 81$ mod-$3$ residue classes on $240$ minimal vectors). Note that $M$ is non-isometric ($GL$-equivariance) and stabilizes $E_8$ membership rather than preserving root lengths.}
+\label{tab:tori_gates}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccl@{}}
+\toprule
+Gate / Group & Test Generator $(k_0;\; k_1,k_2,k_3)$ & $MX \in \Lambda$ Membership & $\max\lvert\Delta x\rvert$ / Proj. & Topo / Coset & $\mathrm{rel}\lvert\Delta\omega_{\mathrm{core}}\rvert$ & Frozen Control & Role / Verdict \\
+\midrule
+\texttt{G0-1} ($D_6$) & $(1,1,1)$, $k=1..3$ & $60/60$ ($e_0$ fail) & $\le 1.26\times 10^{-15}$ & $0$ & $\le 1.06\times 10^{-14}$ & $-70.7\%$ ($k=3$) & Conformal $\ln\phi$ (\textbf{PASS}) \\
+\texttt{G0-2} ($D_6$) & $(1,1,-2)$ & $60/60$ ($e_0$ fail) & $2.22\times 10^{-16}$ & $0$ & $1.60\times 10^{-14}$ & $258\%$ break & Min.~unimod.~shear (\textbf{PASS}) \\
+\texttt{G0-2} ($D_6$) & $(3,0,0)$ & $60/60$ ($e_0$ fail) & $4.44\times 10^{-16}$ & $0$ & $4.31\times 10^{-15}$ & $486\%$ break & Uniaxial stretch ansatz (\textbf{PASS}) \\
+\texttt{G0-2} ($D_6$) & $(3,-3,0)$ (red.) & $60/60$ ($e_0$ fail) & $4.97\times 10^{-16}$ & $0$ & $1.63\times 10^{-14}$ & $86.4\%$ break & Planar stretch ($17.9\times$) (\textbf{PASS}) \\
+\midrule
+\texttt{G0-3c} ($E_8$) & $(1;\; 1,1,1)$ & $240/240$ ($\det+1$) & $2.22\times 10^{-16}$ & glue 3-cycle & --- & --- & $4\mathrm{D}$ conformal (\textbf{PASS}) \\
+\texttt{G0-3c} ($E_8$) & $(-3;\; 3,0,0)$ & $240/240$ ($\det+1$) & $3.55\times 10^{-15}$ & exact & --- & --- & $|g_{tt}g_{rr}|=1$ ansatz (\textbf{PASS}) \\
+\texttt{G0-3c} ($E_8$) & $(0;\; 3,-3,0)$ / $(3;\; 0,0,0)$ & $240/240$ ($\det\pm 1$) & $\le 4.44\times 10^{-16}$ & exact & --- & --- & Planar / time $\phi^3$ (\textbf{PASS}) \\
+\texttt{G0-3-all81} & All $3^4 = 81$ mod-$3$ classes & $\mathbf{3/81}$ pass $240/240$ & --- & $78/81$ fail & \multicolumn{2}{c}{Partition: $3\,(240) + 6\,(64,0) + 18\,(16,48) + 54\,(16,0)$} & Exhaustive iff (\textbf{PASS}) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+% ============================================================================
+\section{Window-Shape-Dependent $\ln\phi$-DSI, Weak-Field Collins Bounds, and T1 Shear Boundary}
+\label{sec:dsi_windows}
+% ============================================================================
+
+While Theorem~1 guarantees exact equivariance at discrete Pisot points $s = \phi^k$, continuous metric variation sweeps through the interior of $T^3$. To quantify intra-period geometry and test whether acceptance-window shape alignment flattens these oscillations, \texttt{Exp 0.1} and \texttt{Exp 3A} average across $32$ inversion-symmetric generic phason shifts $\mathbf{c}_\perp = s\,\mathbf{c}_0$ over one complete Pisot period $\varepsilon \in [0, \ln\phi]$ ($j = 0, \dots, 8$; all endpoint checks $j=8$ vs.~$0$ hold to $\le 4.29\times 10^{-16}$).
+
+\begin{enumerate}
+    \item \textbf{Analytic origin of the $4.2\%\text{--}4.4\%$ spherical $\ln\phi$-DSI}: Across $R_{\mathrm{int}} = 4.0 \to 5.5$ ($2.6\times$ volume growth), the spherical window ($w_0 = 0.80$) exhibits a volume-persistent fundamental Fourier amplitude $A_1/\mathrm{mean} = 4.208\% \to 4.380\%$ in the mean diagonal Wilson weight $\langle \mathrm{diag}/\mathrm{vol}\rangle$, strictly phase-locked to coordination $2E/V$ (trough $j = 3$, peak $j = 5$) and driving $>10\sigma$ anti-correlated ripples in bulk vacuum density $\bar{\omega}_{\mathrm{core}}$ ($4.09\%$) and $2\mathrm{D}$ entanglement $\bar{\alpha}_{1/2}$ ($4.02\%$). The mechanism matches $D_6$ bond lengths to five digits: the canonical shortest bond is $1/a_0 = 0.91549$, while its $\phi^{-1}$-rescaled daughter bond of length $\phi^{-1}/a_0 = 0.56580$ requires an internal jump $\lvert\Delta\mathbf{x}_\perp\rvert = \phi = 1.618034$ along $C_2$ axes. Because our spherical window diameter $2 w_0 = 1.600000$ sits $1.1\%$ below $\phi$, crossing $s^* = \phi/1.60 = 1.01127$ ($\varepsilon/\ln\phi = 0.0233$) opens all $12$ short-bond directions simultaneously, yielding $\ell_{\min}(j=1) = 0.56580\times e^{\ln\phi/8} = \mathbf{0.60088}$ (matching the log to $5$ digits) before stretching continuously back to $0.91549$ at $j = 8$.
+    \item \textbf{Radius phase invariance (\texttt{G0-4}) and four-shape $\Ih$ showdown (\texttt{Exp 3A}, Table~\ref{tab:window_shapes}, Figure~\ref{fig:dsi_windows})}: At fixed unit proper density, rescaling the sphere radius to $w_0' = \phi^{1/4} w_0 = 0.90227$ preserves $A_1/\mathrm{mean}$ (ratio $0.9776$) while shifting phase by $+1.660$ (expected $+\pi/2 = +1.571$). Comparing four equal-volume $\Ih$ windows ($V_{\mathrm{target}} = \frac{4}{3}\pi w_0^3 = 2.14466058485$ to $\le 1.24\times 10^{-15}$, $R_{\mathrm{int}} = 4.50, M_{\mathrm{ph}} = 32$) proves that the $4\%$ amplitude is \emph{window-shape-dependent} rather than an irreducible thermodynamic constant:
+    \begin{itemize}
+        \item The \textbf{icosahedron} (20 faces) cuts $\langle\mathrm{diag}/\mathrm{vol}\rangle$ DSI $5.2\times$ to $\mathbf{0.8250\%}$ (below $1\%$), and the canonical \textbf{rhombic triacontahedron} (RTC, 30 faces; unscaled $h_{\mathrm{ref}} = \phi/2$, $V_{\mathrm{ref}} = 2.500000$, $2 h_{\mathrm{ref}} = \phi$) cuts it $2.6\times$ to $1.6696\%$, whereas the \textbf{dodecahedron} (12 faces) worsens it to $5.7054\%$ because its equal-volume $C_2$ diameter $1.71248 > \phi$ already admits the $0.56581$ shell at $j = 0$.
+        \item \textbf{Physical trade-off}: Flat polyhedral faces admit coplanar sheets of $\Eperp$ points simultaneously, raising coordination ($2E/V$) DSI from $2.197\%$ (Sphere) to $5.511\%$ (RTC) and $6.871\%$ (Icosa). Crucially, on the physical spin-2 observable $\Zgrav$ at the origin (Table~\ref{tab:window_shapes}), the ``geometrically best'' icosahedron actually performs \emph{worse} ($130.07\%$ peak-to-peak) than the sphere ($121.83\%$), illustrating that optimizing a single geometric proxy does not guarantee flatter one-loop dynamics.
+    \end{itemize}
+    \item \textbf{Non-decoupling of log-periodic DSI and Collins/PPN bounds}: Unlike irrelevant continuum operators suppressed by $(E a)^p$, a $\ln\phi$-periodic modulation persists periodically in $\ln(1/a)$ as $a \to 0$~\cite{Sornette1998}. In weak-field gravity, experimental parameterized post-Newtonian bounds restrict preferred-frame parameters to $\alpha_1 \lesssim 4\times 10^{-5}$ and $\alpha_2 \lesssim 4\times 10^{-9}$~\cite{Will2014}, while gravitational Standard-Model Extension coefficients $|\bar{s}^{\mu\nu}|$ are constrained at the $10^{-8}\text{--}10^{-11}$ level~\cite{KosteleckyRussell2011}. An $O(1\%\text{--}4\%)$ cutoff-scale log-periodic breaking that percolates into the IR violates these bounds by $7\text{--}10$ orders of magnitude---precisely the Collins fine-tuning problem~\cite{Collins2004}. Moreover, bounded zero-order subtraction on $T^3$ does not automatically satisfy diffeomorphism Ward identities. Consequently, adaptive projection cures \emph{strong-field geometric tearing} as a lattice regulator, but without an additional RG suppression or symmetry-protection mechanism it cannot defend weak-field physical spacetime against Collins fine-tuning.
+    \item \textbf{Honest negative boundary on pure $3\mathrm{D}$ T1 shear relaxation (\texttt{Exp 0-B / Sh1})}: Under large unimodular shear $\mathrm{diag}(e^{\varepsilon}, e^{-\varepsilon}, 1)$ up to $\varepsilon = 1.00$ at fixed spherical $\Eperp$ window (off-origin $\mathbf{c}_\perp = (0.41, 0.73, 0.29)$), allowing $90 \to 301$ proper Voronoi T1 flips does \emph{not} relax intra-period shear energy: $\Delta\omega_{\mathrm{core}}(\varepsilon = 1.0) = +1.425\times 10^{-2}$ on $D_6$ versus $+1.492\times 10^{-2}$ on rigid $\mathbb{Z}^3$ (within $4.5\%$; frozen-1hop $-1.61\times 10^{-2}$). Shear equivariance occurs strictly at the discrete $T^3$ lattice points of Theorem~1 when $\Wperp[g]$ deforms synchronously, leaving a finite periodic shear barrier inside $T^3$.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Equal-volume $\Ih$ acceptance-window showdown over one Pisot period $\varepsilon \in [0, \ln\phi]$ ($V_{\mathrm{target}} = 2.14466058485$, $R_{\mathrm{int}} = 4.50, M_{\mathrm{ph}} = 32$, \texttt{Exp 3A}) and single-phase origin spin-2 gravity comparison ($s \in [1, \phi]$, \texttt{Exp 1-B}). Note the physical trade-off: the icosahedron minimizes $\langle\mathrm{diag}/\mathrm{vol}\rangle$ DSI ($0.825\%$) yet worsens both coordination DSI ($6.87\%$) and origin $\Zgrav$ peak-to-peak variation ($130.07\%$ vs.~sphere $121.83\%$).}
+\label{tab:window_shapes}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Window Shape & $h_{\mathrm{unit}}$ & $C_2$ Diam. & $\langle\mathrm{diag}/\mathrm{vol}\rangle$ $A_1$ (ptp) & $2E/V$ $A_1$ & $\ell_{\min}$ Range & Endpt.~Diff & Origin $\Zgrav$ ptp (\texttt{Exp 1-B}) \\
+\midrule
+\textbf{Sphere} (canonical) & $0.800000$ & $1.60000$ & $4.3194\%$ ($8.455\%$) & $\mathbf{2.197\%}$ & $[0.60088, 0.91549]$ & $0.00$ & $\mathbf{121.83\%}$ \\
+\textbf{RTC} (30 faces)     & $0.768712$ & $1.53742$ & $1.6696\%$ ($4.233\%$) & $5.511\%$ & $[0.60088, 0.91549]$ & $0.00$ & $138.18\%$ \\
+\textbf{Dodeca} (12 faces)  & $0.728363$ & $1.71248$ & $5.7054\%$ ($11.915\%$) & $5.364\%$ & $[0.56581, 0.86205]$ & $0.00$ & $147.26\%$ \\
+\textbf{Icosa} (20 faces)   & $0.751461$ & $1.60883$ & $\mathbf{0.8250\%}$ ($2.836\%$) & $6.871\%$ & $[0.60088, 0.91549]$ & $2.95\times 10^{-16}$ & $130.07\%$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\linewidth]{figs/fig2_window_dsi_and_phason.pdf}
+\caption{Window-shape-dependent $\ln\phi$-DSI comparison (\texttt{Exp 3A}, $R_{\mathrm{int}} = 4.50, M_{\mathrm{ph}} = 32$). (a) Trade-off between mean Wilson weight $\langle\mathrm{diag}/\mathrm{vol}\rangle$ and coordination $2E/V$ DSI amplitudes across four equal-volume $\Ih$ shapes. (b) Normalized $\langle\mathrm{diag}/\mathrm{vol}\rangle$ oscillation across one Pisot period $j = 0..8$ ($\varepsilon \in [0, \ln\phi]$), showing exact periodicity and $5.2\times$ suppression by the icosahedral window.}
+\label{fig:dsi_windows}
+\end{figure}
+
+% ============================================================================
+\section{Strong-Field Schwarzschild Horizon Audits ($64\times$--$76\times$ Volume), Inflation-Generation Scaling, and Throat Dynamics}
+\label{sec:horizon_gravity}
+% ============================================================================
+
+To audit how adaptive contravariant projection behaves across strong-field black-hole horizons, engine~\texttt{Exp 1} couples Paper~5's verified covariant $3\mathrm{D}$ Wilson--Dirac operator ($4$-point Richardson derivatives, $K = 4$ fourth-order Magnus Levi-Civita spin connection, $W_4 = \cos^4$ window, $m_0 = 0.05, r_W = 1.00, \Lambda = 1.20$, $R_{\mathrm{proper}} = 4.50, R_{\mathrm{win}} = 3.80$)~\cite{Paper5} to isotropic Schwarzschild conformal backgrounds $g_0 = \Psi_0^4 I_3 = s^2 I_3$ (volume expansion $s^3 = \Psi_0^6$), spanning the exact isotropic Schwarzschild horizon $s_H = \Psi_H^2 = 4.0000$ ($64\times$ volume) and the Pisot self-similarity point $s_* = \phi^3 = 4.2361$ ($76.0\times$ volume).
+
+\begin{enumerate}
+    \item \textbf{Contact gates (\texttt{G1-0a/b/c})}: (a) At $s = 1.0000$, $\Zgrav = +9.496946\times 10^{-3}$ reproduces Paper~5 \texttt{v2.0.1} to printed precision ($4.86\times 10^{-6}$); (b) at the unreduced $64\times$ horizon $s_H = 4.0000$ ($V_{\mathrm{ada}} = 375$), Voronoi divergence is $1.97\times 10^{-15}$, TT Hermiticity is $1.11\times 10^{-16}$, and $\max\|\nabla_i\gamma^j\| = \mathbf{3.93\times 10^{-13}}$; (c) with complete BFS buffers, $s_H = 4.0000$ vs.~$s_{\mathrm{red}} = 4/\phi^2$ ($N_{\mathrm{box}} = 1{,}847/1{,}847$) and $s_* = \phi^3$ vs.~$s = 1$ ($N_{\mathrm{box}} = 1{,}727/1{,}727$) agree in $\Zgrav$ to $3.64\times 10^{-6}$ and $1.34\times 10^{-5}$, matching Paper~5's \texttt{G4b} floor ($6.14\times 10^{-7}$) times the $33.8\times$ background-subtraction lever arm.
+    \item \textbf{Primary physical horizon result at $s_H = 4.0000$ ($64\times$ volume): origin shell drop ($0.582\times$) vs.~off-origin phason mean ($0.979 \pm 0.141$, Table~\ref{tab:horizon_grav}, Figure~\ref{fig:horizon_throat}(a))}:
+    \begin{itemize}
+        \item \emph{Single-phase global origin}: At the exact isotropic Schwarzschild horizon $s_H = 4.0000$, the origin Adaptive amplitude drops to $\Zgrav^{\mathrm{ada}}/Z_0 = \mathbf{0.58163}$ ($-41.8\%$, where a $72$-vertex shell enters: $V = 303 \to 375$), while Frozen collapses further to $0.25501$ ($-74.5\%$). Strictly distinguishing \emph{shape} from \emph{amplitude}, at $s_H = 4.0000$ the origin Adaptive spectrum retains clean shape stability: six-point $k_0$-flatness over $k_0 \in \{0.25, 0.35, 0.45, 0.55, 0.65, 0.75\}$ (\texttt{--wave2-r1}) is $\Zgrav = (+5.570, +5.558, +5.543, +5.524, +5.502, +5.478)\times 10^{-3}$ (mean-normalized spread $\mathbf{1.666\%}$, $\max/\min = 1.0168$, zero $1/k_0^2$ pole even down to $k_0 = 0.25$), and $8$-direction $\mathrm{CV} = \mathbf{2.27\%}$ (bearing $\sim 25\%$ relative finite-sample uncertainty on $8$ directions). Meanwhile, $s_* = \phi^3 = 4.2361$ ($1.00007\times$ vs.~Frozen $0.21667\times$, $-78.3\%$) is explicitly a \emph{Pisot regulator self-similarity point}, not a physical horizon normalization.
+        \item \emph{Four-shift off-origin phason average (\texttt{--wave2-r1})}: Evaluating four generic off-origin phason shifts $\mathbf{c}_\perp = s\,\mathbf{c}_0$ with $\mathbf{c}_0 \in \{(0.41,0.73,0.29), (0.83,-0.37,0.53), (-0.61,0.47,0.79), (0.23,-0.89,-0.43)\}$ at $s = 1.0000$ and $s_H = 4.0000$ (via equivariant $s_{\mathrm{red}} = 4/\phi^2$) yields $\langle\Zgrav(1)\rangle = (+7.780 \pm 0.530)\times 10^{-3}$ and $\langle\Zgrav(s_H)\rangle = (+7.617 \pm 0.967)\times 10^{-3}$, giving the bulk off-origin horizon ratio
+        \begin{equation}
+        \frac{\langle\Zgrav^{\mathrm{ada}}(s_H = 4.0)\rangle_{\mathrm{off\text{-}orig}}}{\langle\Zgrav^{\mathrm{ada}}(1.0)\rangle_{\mathrm{off\text{-}orig}}} = \mathbf{0.979 \pm 0.141} \qquad (\text{central shift }-2.1\%).
+        \label{eq:sh_offorig}
+        \end{equation}
+        Similarly, at the midpoint $s = 1.2720$ (where an origin shell jump produced a $0.231\times$ dip), two off-origin shifts yield $+8.030\times 10^{-3}$ vs.~$+8.290\times 10^{-3}$ ($-3.1\%$). Thus the $-41.8\%$ drop at $s_H = 4.0000$ is consistent with an origin icosahedral-shell artifact rather than bulk horizon suppression, although $n = 4$ unpaired statistics ($3$ dof, $95\%$ CI $\approx \pm 0.33$) warrant larger ($\ge 16$) paired-shift ensembles for tighter confirmation, and absolute continuum $G_N$ normalization remains regulator-dependent (bulk Wilson artifact $\gtrsim 92\%$, Paper~5~\cite{Paper5}).
+    \end{itemize}
+    \item \textbf{Finite-size scaling across one full $D_6$ point-set inflation generation (\texttt{--wave2-r1}, Table~\ref{tab:horizon_grav})}: On the F-type $D_6$ scheme, one point-set inflation generation (Theorem~1's $(1,1,1)$) scales linear radius by $\phi = 1.618$ and nominal volume by $\phi^3 = 4.236$. Scanning on the flat $s = 1.0000$ background across $R_{\mathrm{int}} \in \{3.00, 3.80, 4.50, 4.86 = 3.00\phi\}$ ($V_{\mathrm{int}} = 133, 193, 303, 525$, actual vertex-count ratio $525/133 = 3.95\times$ vs.~nominal $4.24\times$ due to discrete shells; fixed ratio $R_{\mathrm{win}} = 0.8444\,R_{\mathrm{int}}$, $k_0 = 0.55$) yields
+    \begin{equation}
+    \begin{aligned}
+    \langle\Zgrav\rangle_{8\text{-dir}} &= (+1.2733\times 10^{-2},\; +1.0319\times 10^{-2},\; +9.4074\times 10^{-3},\; +9.3941\times 10^{-3}), \\
+    \text{8-dir CV} &= (0.845\%,\; 1.815\%,\; 1.971\%,\; 1.888\%).
+    \end{aligned}
+    \label{eq:fsize_d6}
+    \end{equation}
+    Over the initial growth $R_{\mathrm{int}} = 3.00 \to 4.50$, $\langle\Zgrav\rangle$ drifts by $-26.1\%$ as finite-cavity effects diminish, before saturating across the final shell jump $4.50 \to 4.86$ ($V = 303 \to 525$) with a shift of only $\mathbf{-0.14\%}$ at fixed $\Lambda a = 1.20$. Candidly, the $8$-direction CV does \emph{not} decrease monotonically with $R_{\mathrm{int}}$; instead it rises from $0.84\%$ ($R = 3.00$) and plateaus at $1.89\%\text{--}1.97\%$ ($R = 4.50\text{--}4.86$) because at fixed $k_0 = 0.55$ the $k_0 = 0$ shear background $|S''_0| \propto R_{\mathrm{win}}^3$ grows relative to the wave signal, amplifying the background-subtraction lever arm before stabilizing past $V = 303$. Direct inflation-generation scaling on the physical horizon background $s_H = 4.0$ remains a valuable future check.
+    \item \textbf{Inhomogeneous Schwarzschild throat: DEC quality audit (\texttt{M6a}) and curved covariant vacuum density (\texttt{M6b}, Table~\ref{tab:throat_audits}, Figure~\ref{fig:horizon_throat}(b))}:
+    \begin{itemize}
+        \item \emph{DEC quality on the $r_H = 12$ throat (\texttt{Exp 1-C-fix})}: Across all $6{,}948$ cells ($5{,}284$ physical throat $\lvert\mathbf{x}\rvert \le 4.5, d \ge 3.0$ plus $1{,}664$ protector-shell cells $d \in [1.8, 3.0)$) and $31{,}221$ edges, \textbf{every single dual volume and conductance is strictly positive} ($\mathrm{neg}\,\star_0 = 0$, $\mathrm{neg}\,\star_1 = 0$, $\min\star_0 = 1.053\times 10^{-2}$, $\min\star_1 = 1.763\times 10^{-3}$, $\max\star_1 = 3.210$, $\mathrm{div} = 2.09\times 10^{-14}$), with $0.000\%$ boundary-adjacent physical-throat edges. The wide conductance ratio $\max/\min\star_1 = 1{,}821$ reflects both the $4\times$ coordinate edge-length gradient and small Voronoi facets near local phason-flip thresholds. Proper cell volumes compress from frozen median $12.465$ (CV $67.93\%$, $\max/\min = 12.31$) to $\mathbf{0.9675}$ ($p_{10}\text{--}p_{90} = [0.766, 1.282]$, CV $\mathbf{20.68\%}$, $\max/\min = \mathbf{3.91}$).
+        \item \emph{Dynamical covariant observable on a smaller throat (\texttt{M6b}, $r_H = 8.0, \mathbf{x}_{\mathrm{BH}} = (0,0,-3.6)$, $d \ge 2.0$)}: Assembling the full spatially varying curved covariant Hamiltonian $H_W[g_{\mathrm{Schw}}]$ ($\Psi(\mathbf{x}) = 1 + r_H/(4d)$, verified to $\max\|\nabla_i\gamma^j\| = 1.62\times 10^{-12}$ [Frozen, $V = 61$] and $1.97\times 10^{-12}$ [Adaptive, $V = 784$], Hermiticity $0.00$), we measure the local spectral-action vacuum density $\omega_{\mathrm{loc}}(u) = \Vtilde_u^{-1}\sum_m e^{-\lambda_m^2/\Lambda^2}\sum_{a=0}^3 |\psi_m(u,a)|^2$. On the frozen mesh, large near-horizon cells depress $\omega_{\mathrm{loc}}$ to median $0.2550$ ($\min = 0.0636$, $\max = 0.4470$, $\max/\min = 7.03$, CV $42.59\%$); adaptive projection lifts the throat median by $\mathbf{1.82\times}$ to $\mathbf{0.4637}$ and the near-horizon minimum by $\mathbf{2.62\times}$ to $\mathbf{0.1665}$ ($\max = 1.4915$), while candidly retaining a slightly larger spatial spread ($\max/\min = 8.96$, CV $49.69\%$) driven by Dirichlet outer-wall depletion and non-uniform facet conditioning.
+    \end{itemize}
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Strong-field Schwarzschild horizon scan (\texttt{Exp 1-A}, Sphere $W_4$, $k_0 = 0.55$, $\Lambda = 1.20$) and flat-space ($s = 1.0$) $D_6$ point-set inflation-generation finite-size scaling (\texttt{--wave2-r1}).}
+\label{tab:horizon_grav}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+Scale $s$ & Vol.~$s^3$ & $V_{\mathrm{ada}}$ & $\Zgrav^{\mathrm{frz}} / Z_0$ & $c_{\mathrm{shear}}^{\mathrm{frz}}$ & $\Zgrav^{\mathrm{ada}} / Z_0$ (origin) & $c_{\mathrm{shear}}^{\mathrm{ada}}$ & Off-Origin / Horizon Audit \\
+\midrule
+$1.0000$ & $1.00$ & $303$ & $1.00000$ & $-6.286\times 10^{-4}$ & $1.00000$ & $-6.286\times 10^{-4}$ & 4-shift off-orig.: $+7.78\pm 0.53\times 10^{-3}$ \\
+$1.2720$ & $2.06$ & $403$ & $2.14498$ & $-1.012\times 10^{-3}$ & $0.23110$ & $-4.825\times 10^{-4}$ & 2-shift off-orig.: $-3.1\%$ \\
+$1.5279$ & $3.57$ & $375$ & $2.08163$ & $-1.008\times 10^{-3}$ & $0.58183$ & $-4.392\times 10^{-4}$ & $= 4/\phi^2$ (matches $s_H$ to $3.6\times 10^{-6}$) \\
+$1.6180$ ($\phi$) & $4.24$ & $303$ & $1.96644$ & $-9.496\times 10^{-4}$ & $0.99983$ & $-6.286\times 10^{-4}$ & Pisot self-similarity point \\
+$\mathbf{4.0000}$ ($s_H$) & $\mathbf{64.0}$ & $375$ & $0.25501$ & $-2.973\times 10^{-5}$ & $\mathbf{0.58163}$ (orig.) & $-4.392\times 10^{-4}$ & \textbf{4-shift ratio $\mathbf{0.979\pm 0.141}$}; 6-pt $k_0$ $1.67\%$; CV $2.27\%$ \\
+$4.2361$ ($\phi^3$) & $76.0$ & $303$ & $0.21667$ & $-2.238\times 10^{-5}$ & $1.00007$ & $-6.286\times 10^{-4}$ & Pisot self-similarity point (Frz $-78.3\%$) \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{One full $D_6$ point-set inflation generation at $s=1.0$ ($R_{\mathrm{win}} = 0.8444 R_{\mathrm{int}}$, $k_0 = 0.55$, actual $V$ ratio $525/133 = 3.95\times$ vs.~nominal $\phi^3=4.24\times$):}} \\
+\multicolumn{8}{@{}l}{$R_{\mathrm{int}} = 3.00\,(V{=}133): 1.273\times 10^{-2}$ (CV $0.845\%$);\; $3.80\,(193): 1.032\times 10^{-2}$ ($1.815\%$);\; $4.50\,(303): 9.407\times 10^{-3}$ ($1.971\%$, $-26.1\%$ vs.~$3.00$);} \\
+\multicolumn{8}{@{}l}{$R_{\mathrm{int}} = 4.86 = 3.00\phi\,(525): 9.394\times 10^{-3}$ ($1.888\%$, $-0.14\%$ in final step $4.50 \to 4.86$).} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Inhomogeneous Schwarzschild throat audits (\texttt{--wave2-r1}). Top (\texttt{M6a}, $r_H=12$): proper Voronoi cell-volume percentiles and DEC positivity ($\mathrm{neg}\star_0 = \mathrm{neg}\star_1 = 0$, $\mathrm{div}=2.09\times 10^{-14}$, $0.000\%$ boundary-adjacent physical-throat edges). Bottom (\texttt{M6b}, $r_H=8$): full curved covariant Hamiltonian verification and local spectral-action vacuum density $\omega_{\mathrm{loc}}(u)$.}
+\label{tab:throat_audits}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Part A (\texttt{M6a}, $r_H = 12$ throat): Proper Voronoi Cell Volume $\Vtilde_u = \Psi^6 V_u$ and DEC Quality}} \\
+Model & Throat Sites (Total) & $\min\Vtilde$ & $p_{10}$ & $\mathrm{median}\Vtilde$ & $p_{90}$ & $\max\Vtilde$ ($\max/\min$) & Spatial $\mathrm{CV}$ / DEC \\
+\midrule
+Frozen & $277$ & $4.565$ & $6.684$ & $12.465$ & $34.285$ & $56.178$ ($12.31$) & $67.93\%$ \\
+\textbf{Adaptive} & $\mathbf{5{,}284}$ ($6{,}948$) & $0.5926$ & $0.7661$ & $\mathbf{0.9675}$ & $1.2824$ & $2.3170$ ($\mathbf{3.91}$) & $\mathbf{20.68\%}$ ($\max/\min\star_1 = 1{,}821$) \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Part B (\texttt{M6b}, $r_H = 8$ curved covariant throat): Local Spectral-Action Vacuum Density $\omega_{\mathrm{loc}}(u)$}} \\
+Model & Sites ($n_{\mathrm{core}}$) & \texttt{G2b-5} $\max\|\nabla\gamma\|$ & Hermiticity & $\min\omega_{\mathrm{loc}}$ & $\mathrm{median}\,\omega_{\mathrm{loc}}$ & $\max\omega_{\mathrm{loc}}$ ($\max/\min$) & Spatial $\mathrm{CV}$ \\
+\midrule
+Frozen & $61$ ($60$) & $1.62\times 10^{-12}$ & $0.00$ & $0.0636$ & $0.2550$ & $0.4470$ ($7.03$) & $42.59\%$ \\
+\textbf{Adaptive} & $784$ ($764$) & $1.97\times 10^{-12}$ & $0.00$ & $\mathbf{0.1665}$ & $\mathbf{0.4637}$ & $1.4915$ ($8.96$) & $49.69\%$ (wall + facet spread) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\linewidth]{figs/fig1_horizon_gravity_throat.pdf}
+\caption{Strong-field Schwarzschild horizon gravity and inhomogeneous throat audits (\texttt{Exp 1} \& \texttt{--wave2-r1}). (a) Spin-2 stiffness ratio $\Zgrav(s)/Z_0$ versus volume expansion $s^3 \in [1, 76]$: frozen lattices collapse to $0.217\times$, origin adaptive dips to $0.582\times$ at $s_H = 4.0$ ($64\times$) before Pisot self-similarity at $\phi, \phi^3$, while off-origin phason averages (green stars with SEM) remain consistent with unity ($0.969$ at $s=1.272$; $0.979 \pm 0.141$ at $s_H = 4.0$). (b) Proper Voronoi cell volume percentiles across the $r_H = 12$ inhomogeneous throat ($\mathrm{neg}\star_0 = \mathrm{neg}\star_1 = 0$, median $0.9675$, CV $20.7\%$ vs.~frozen $67.9\%$).}
+\label{fig:horizon_throat}
+\end{figure}
+
+% ============================================================================
+\section{Tuned Discrete-Time Cavity Crossing of $\cEM^2 = 1$ and Multi-Parameter $SO(4)$ Audit}
+\label{sec:cem2}
+% ============================================================================
+
+Paper~5 demonstrated that spatial-only Wilson regularization produces an $SO(4)$-breaking artifact $\cEM^2 = \ZB/\ZE \approx 1.52\text{--}1.82$ shared identically by $D_6 \to H_3$ and $\mathbb{Z}^3$. To keep the derivation completely self-contained, let $\beta = \mathrm{diag}(I_2, -I_2)$, $\alpha^a = \bigl(\begin{smallmatrix} 0 & \sigma^a \\ \sigma^a & 0 \end{smallmatrix}\bigr)$, and $\Gamma_4 = -i\beta\gamma_5 = \bigl(\begin{smallmatrix} 0 & -iI_2 \\ iI_2 & 0 \end{smallmatrix}\bigr)$ ($\Gamma_4^2 = I_4$, $\{\Gamma_4, \alpha^a\} = \{\Gamma_4, \beta\} = 0$), so that the $3\mathrm{D}$ Wilson--Dirac operator $H_0$ obeys $\{\Gamma_4, H_0\} \equiv 0$. Discretizing Euclidean time with spacing $a_\tau$ and adding the symmetric temporal Wilson term inside $D_{\mathrm{4D}}(\omega, \varepsilon\Phi)$ yields
+\begin{equation}
+D_{\mathrm{4D}}(\omega, \varepsilon\Phi) = \Gamma_4\,\frac{\sin\!\big((\omega + \varepsilon\Phi)a_\tau\big)}{a_\tau} + \beta\,\frac{r_W\big(1 - \cos((\omega + \varepsilon\Phi)a_\tau)\big)}{a_\tau} + H_0,
+\label{eq:d4d_discrete_time}
+\end{equation}
+where $H_0(\omega) \equiv H_0 + w_\tau(\omega)\beta$ satisfies $\{\Gamma_4, H_0(\omega)\} \equiv 0$ and $H_0(-\omega) = H_0(\omega)$ identically. Expanding $\mathrm{Tr}\,\exp(-D_{\mathrm{4D}}^2/\Lambda^2)$ to $O(\varepsilon^2)$ in the eigenbasis $|m\rangle$ of $H_0(\omega)$ ($H_0(\omega)|m\rangle = \lambda_m |m\rangle$) and combining $\pm\omega$ by parity gives the exact electric-sector second variation (with $s_\tau = \sin(\omega a_\tau)/a_\tau$, $c_\tau = \cos(\omega a_\tau)$, $w'_\tau = r_W\sin(\omega a_\tau)$, $w''_\tau = r_W a_\tau c_\tau$, $s''_\tau = -a_\tau\sin(\omega a_\tau)$):
+{\small
+\begin{align}
+S_E''(\omega) &= e^{-s_\tau^2/\Lambda^2}\!\left[-\frac{2}{\Lambda^2}\sum_m e^{-\lambda_m^2/\Lambda^2}\Big((c_\tau^2 + {w'_\tau}^2 + s_\tau s''_\tau)(\Phi^2)_{mm} + \lambda_m\big(s''_\tau(\Gamma_4\Phi^2)_{mm} + w''_\tau(\beta\Phi^2)_{mm}\big)\Big) \right. \nonumber \\
+&\quad \left. + \frac{1}{\Lambda^2}\sum_{m,n} K_\Lambda[\lambda_m, \lambda_n]\,\Big(\big\lvert 2 s_\tau c_\tau \Phi_{mn} + (\lambda_m + \lambda_n) w'_\tau (\beta\Phi)_{mn}\big\rvert^2 \right. \nonumber \\
+&\qquad\qquad\qquad\qquad \left. + (\lambda_m + \lambda_n)^2 c_\tau^2 \big\lvert (\Gamma_4\Phi)_{mn}\big\rvert^2\Big)\right],
+\label{eq:e4_electric}
+\end{align}
+}
+where the Gaussian divided-difference kernel is $K_\Lambda[a, b] \equiv (e^{-b^2/\Lambda^2} - e^{-a^2/\Lambda^2})/(a^2 - b^2)$ (evaluated via its $4$th-order Taylor expansion for $|a^2 - b^2| \le 10^{-4}\Lambda^2$), integrated over $\omega \in [-\omega_{\max}, \omega_{\max}]$ with $\omega_{\max} = \min(\pi/a_\tau, 6.5\Lambda)$, and paired with $S_B''(\omega) = e^{-s_\tau^2/\Lambda^2}\,S_{B,\mathrm{3D}}''[H_0(\omega)]$.
+
+\paragraph{Verification gates and BZ-clamp independence.}
+All five implementation checks pass: (i) on an exact $4^4$ periodic hypercubic torus ($a_\tau = 1.0, L_\tau = 4, k_x = \pi/2$), the $y\leftrightarrow\tau$ symmetry identity yields $S_B'' = S_E'' = -4.53925607$ and $|\cEM^2 - 1| = 6.22\times 10^{-15}$ (\texttt{G3-1d}, verifying implementation symmetry rather than dynamical $SO(4)$ restoration); (ii) on the $V = 61$ cavity with spatially varying $\Phi = W_2\cos(\mathbf{k}\cdot\mathbf{x})$, direct finite differences match Eq.~\eqref{eq:e4_electric} to $9.95\times 10^{-7}$ (\texttt{G3-1b-nonconst}); (iii) constant-potential integration drops to $1.54\times 10^{-12}$ at $N_{\mathrm{half}} = 16$ (\texttt{G3-1a}); (iv) $a_\tau = 0.01$ reproduces Paper~5's continuous-time ratios to $0.22\%$ ($D_6$) and $0.10\%$ ($\mathbb{Z}^3$, \texttt{G3-1c}); and (v) varying the $a_\tau \to 0$ BZ clamp across $\{5.5\Lambda, 6.5\Lambda, 7.5\Lambda\}$ (\texttt{--exp2b-r1}) gives $\cEM^2 = 1.7361311524 / 1.7361311524 / 1.7361311542$, proving clamp independence to $1.8\times 10^{-9}$.
+
+\paragraph{Tuned cavity crossing, multi-parameter $(\Lambda, k_0)$ audit, and preserved $\Ih$ protection (Table~\ref{tab:exp2b_cem2}, Figure~\ref{fig:cem2_repair}).}
+On the Paper~5 cavity ($R_{\mathrm{int}} = 4.5, \Lambda = 1.20, k_0 = 0.55$), increasing $a_\tau$ smoothly drives $\cEM^2$ from $1.736$ through $1.000$ at $a_\tau^* = 1.2591$ ($D_6$) and $1.1150$ ($\mathbb{Z}^3$). Because tuning a single parameter to cross unity at one point is trivial, we fix $a_\tau^*$ and run a $9$-point multi-parameter scan of $\cEM^2$ across $\Lambda \in \{0.90, 1.20, 1.50\} \times k_0 \in \{0.35, 0.55, 0.75\}$ (\texttt{--exp2b-r1}, Table~\ref{tab:exp2b_cem2} bottom):
+\begin{itemize}
+    \item \textbf{IR plateau vs.~UV doubler drift}: Across the six IR points ($\Lambda \in \{0.90, 1.20\}$, where $\ZB$ and $\ZE$ individually vary by $+41\%$), $D_6$ holds $\cEM^2 \in [0.9931, 1.0002]$ ($< 0.7\%$ deviation; $k_0$-spread $\le 0.43\%$), while $\mathbb{Z}^3$ stays in $[0.9974, 1.0175]$ ($k_0$-spread $0.002\%\text{--}0.04\%$). However, at $\Lambda = 1.50$---approaching $D_6$'s temporal Wilson doubler threshold $M_{\mathrm{doubler}}^{(\tau)} = 2 r_W / a_\tau^* = 1.588$---$D_6$ jumps to $\cEM^2 = 1.0634\text{--}1.0682$ ($+6.5\%$), whereas $\mathbb{Z}^3$ ($2/a_\tau^* = 1.794$, matching its periodic spatial doubler structure) stays at $1.0066$. This UV divergence cleanly reflects the mismatch between an \emph{aperiodic} spatial quasicrystal and a \emph{periodic} $1\mathrm{D}$ temporal chain; accordingly, $a_\tau^*$ is strictly a $\Lambda$-matched cavity crossing, not a universal $SO(4)$ repair.
+    \item \textbf{Preserved $16$-direction $\Ih$ spatial protection}: Evaluating $16$ upper-hemisphere Fibonacci spiral directions $\cos\theta_j = 1 - (j+\frac{1}{2})/16$, $\phi_j = 2\pi j / \phi^2$ ($j = 0,\dots,15$, quasi-uniformly covering the full upper hemisphere of solid angle $2\pi$, i.e.~$60$ copies of the $\Ih$ fundamental domain $4\pi/120$) at $a_\tau = 1.0, k_0 = 0.55$, $D_6 \to H_3$ maintains $\ZB$ CV $= \mathbf{2.464\times 10^{-5}\%}$ vs.~$\mathbb{Z}^3$'s $0.6609\%$ ($\mathbf{26{,}821\times}$ cleaner) and $\ZE$ CV $= \mathbf{3.97\times 10^{-4}\%}$ vs.~$0.0327\%$ ($\mathbf{82.4\times}$ cleaner).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Discrete-time $\cEM^2 = \ZB/\ZE$ cavity crossing ($R_{\mathrm{box}} = 7.5, R_{\mathrm{int}} = 4.5, R_{\mathrm{win}} = 3.8, \Lambda = 1.20, k_0 = 0.55$) and $9$-point multi-parameter $(\Lambda, k_0)$ audit at fixed $a_\tau^*$ (\texttt{Exp 2B} \& \texttt{--exp2b-r1}).}
+\label{tab:exp2b_cem2}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$a_\tau$ & $D_6$ $\ZB$ & $D_6$ $\ZE$ & $D_6$ $\cEM^2$ & $\mathbb{Z}^3$ $\ZB$ & $\mathbb{Z}^3$ $\ZE$ & $\mathbb{Z}^3$ $\cEM^2$ \\
+\midrule
+$0.01$ (cont.~ref.) & $+8.3180\times 10^{-2}$ & $+4.7911\times 10^{-2}$ & $1.7361$ & $+7.6543\times 10^{-2}$ & $+4.4058\times 10^{-2}$ & $1.7373$ \\
+$0.80$ & $+5.6688\times 10^{-2}$ & $+4.4207\times 10^{-2}$ & $1.2823$ & $+4.9681\times 10^{-2}$ & $+3.9941\times 10^{-2}$ & $1.2438$ \\
+$1.00$ & $+5.2498\times 10^{-2}$ & $+4.6313\times 10^{-2}$ & $1.1335$ & $+4.5341\times 10^{-2}$ & $+4.2149\times 10^{-2}$ & $1.0757$ \\
+$1.15$ & $+5.0277\times 10^{-2}$ & $+4.8083\times 10^{-2}$ & $1.0456$ & $+4.3022\times 10^{-2}$ & $+4.4036\times 10^{-2}$ & $0.9770$ \\
+$1.30$ & $+4.8786\times 10^{-2}$ & $+4.9636\times 10^{-2}$ & $0.9829$ & $+4.1478\times 10^{-2}$ & $+4.5732\times 10^{-2}$ & $0.9070$ \\
+$1.50$ & $+4.7575\times 10^{-2}$ & $+5.1096\times 10^{-2}$ & $0.9311$ & $+4.0281\times 10^{-2}$ & $+4.7407\times 10^{-2}$ & $0.8497$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{9-point multi-parameter audit at fixed $a_\tau^* = 1.2591$ ($D_6$) and $1.1150$ ($\mathbb{Z}^3$): $\cEM^2$ across $k_0 = 0.35 / 0.55 / 0.75$}} \\
+Cutoff $\Lambda$ & \multicolumn{3}{c}{$D_6 \to H_3$ ($a_\tau^* = 1.2591$, $2/a_\tau^* = 1.588$)} & \multicolumn{3}{c}{$\mathbb{Z}^3$ ($a_\tau^* = 1.1150$, $2/a_\tau^* = 1.794$)} \\
+\midrule
+$\Lambda = 0.90$ & \multicolumn{3}{c}{$0.9931 \; / \; 0.9943 \; / \; 0.9961$ (IR plateau)} & \multicolumn{3}{c}{$1.0175 \; / \; 1.0174 \; / \; 1.0171$} \\
+$\Lambda = 1.20$ & \multicolumn{3}{c}{$0.9960 \; / \; 0.9977 \; / \; 1.0002$ (IR plateau)} & \multicolumn{3}{c}{$0.9974 \; / \; 0.9974 \; / \; 0.9974$} \\
+$\Lambda = 1.50$ & \multicolumn{3}{c}{$\mathbf{1.0634 \; / \; 1.0653 \; / \; 1.0682}$ ($+6.5\%$ UV jump)} & \multicolumn{3}{c}{$1.0066 \; / \; 1.0066 \; / \; 1.0066$} \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{16-dir $\Ih$ protection ($R_{\mathrm{int}}=4.0, a_\tau=1.0$)}: $D_6$ $\ZB$ CV $\mathbf{2.464\times 10^{-5}\%}$ vs.~$\mathbb{Z}^3$ $0.6609\%$ ($\mathbf{26{,}821\times}$); $\ZE$ $\mathbf{3.97\times 10^{-4}\%}$ vs.~$0.0327\%$ ($\mathbf{82.4\times}$).} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\linewidth]{figs/fig3_discrete4d_cem2.pdf}
+\caption{Discrete-time $\cEM^2 = \ZB/\ZE$ cavity crossing and multi-parameter audit (\texttt{Exp 2B} \& \texttt{--exp2b-r1}). (a) Smooth crossing of $\cEM^2 = 1.000$ on the Paper~5 cavity ($R_{\mathrm{int}} = 4.5$) at $a_\tau^* = 1.2591$ ($D_6$) and $1.1150$ ($\mathbb{Z}^3$), anchored by the $4^4$ symmetry identity ($6.22\times 10^{-15}$). (b) Multi-parameter scan across $\Lambda \in \{0.90, 1.20, 1.50\}$ ($k_0 = 0.55$) at fixed $a_\tau^*$, demonstrating the $<0.7\%$ IR plateau for $\Lambda \le 1.20$ and the $+6.5\%$ UV jump on $D_6$ near $2/a_\tau^* = 1.588$.}
+\label{fig:cem2_repair}
+\end{figure}
+
+% ============================================================================
+\section{Jacobson Fixed-Proper-Volume 2D Entanglement Audit: Real Voronoi Volume Lock and Wall Scan}
+\label{sec:jacobson}
+% ============================================================================
+
+In Jacobson's thermodynamic and entanglement-equilibrium derivations of Einstein's equations~\cite{Jacobson1995,Jacobson2015}, varying spatial curvature $R = 6K$ inside a small geodesic ball at \emph{fixed proper volume} $\delta V_{\mathrm{proper}} = 0$ shrinks the $2\mathrm{D}$ boundary area as $\delta A_{\mathrm{proper}}/A_0 = -\frac{K}{5} R_{\mathrm{ent}}^2 + O(K^2 R_{\mathrm{ent}}^4)$, predicting an asymptotic UV area-law tracking slope $\gammaJ \equiv \mathrm{d}(\delta S_{\mathrm{EE}}/S_0)/\mathrm{d}(\delta A_{\mathrm{proper}}/A_0) = +1.000$. Engine~\texttt{Exp 3B} tests this diagnostic directly on the constant-curvature conformal metric $g_{ij}(\mathbf{x}) = \Omega(r)^2\delta_{ij}$, $\Omega(r) = (1 + \frac{K}{4}r^2)^{-1}$ ($K \in \{-0.04, -0.02, 0, +0.02, +0.04\}$, $r = \lvert\mathbf{x} - \mathbf{x}_0\rvert$):
+
+\begin{enumerate}
+    \item \textbf{Diagnosis of $2$-hop UV Wilson drift and $1$-hop conformal operator convergence (\texttt{G3-2e} \& \texttt{G-lb})}: Paper~5's $2$-hop Wilson correction $\mathcal{D}^\dagger(\Omega - 1)\mathcal{D}$ vanishes at the Brillouin-zone edge $k_{\mathrm{prop}} = \pi$ ($\sin^2\pi \equiv 0$), leaving an uncompensated UV drift $r_W^{\mathrm{eff}} \propto \Omega^{-1}$ (which inflated the $2$-hop adaptive slope to a $+46\%$ overshoot $\gammaJ = +1.46$, \emph{not} agreement with $+1.00$). For conformal metrics ($\sqrt{g}\,g^{ij} \equiv \Omega\,\delta^{ij}$), the midpoint-weighted $1$-hop DEC discretization $\tilde{\star}_1(uv) = \Omega(\mathbf{x}_{\mathrm{mid}})\star_1(uv)$ (Appendix~\ref{app:matrices}) is exact for \emph{constant} $\Omega_0$ and analytically $O(a^2)$ for smooth spatially varying $\Omega(r)$:
+    \begin{itemize}
+        \item \emph{Constant-$\Omega_0$ flat-scaling test (\texttt{G3-2e}, $V = 223$)}: The $1$-hop operator gives $\delta S_{\mathrm{EE}}/S_0 = \mathbf{-8.660\times 10^{-15}}$ ($\Omega_0 = \phi^{-1}$) and $\mathbf{+6.078\times 10^{-15}}$ ($\Omega_0 = 1/1.04$), whereas the $2$-hop operator exhibits $-27.17\%$ and $-2.232\%$ spurious flat-space drifts.
+        \item \emph{Variable-$\Omega(r)$ weak-form check (\texttt{G-lb}, $K = +0.04, R_0 = 3.0$)}: Evaluating the discrete Rayleigh quotient $\mathcal{R}_h[f] = \frac{\sum \Omega_{\mathrm{mid}}\star_1 (f_v - f_u)^2}{\sum \Omega_u^3 V_u f_u^2}$ on a single radial test function $f(r) = \cos^2(\frac{\pi r}{2 R_0})$ against the continuum value $\mathcal{R}_{\mathrm{cont}} = 1.31679146$ across rescaled spacings $h \in \{1.00, 0.75, 0.50\}$ yields relative errors $11.09\% \to 8.69\% \to 3.34\%$. Explicitly reporting both consecutive fitted orders gives $p(1.00\to 0.75) = 0.85$ (pre-asymptotic coarse-grid regime where $R_0/h = 3$) and $p(0.75\to 0.50) = 2.36$ (fine-grid pair consistent with $O(h^2)$ midpoint accuracy; pointwise $(Lf)_u$ retains $O(1)$ per-cell $E_u^{ij}$ scatter on aperiodic Voronoi cells~\cite{Paper5}). Because this three-point check spans a single test function and single $K$, asymptotic $O(h^2)$ stability at $h \le 0.375$ is not separately demonstrated numerically, though the main entanglement results rely on the exact constant-$\Omega_0$ invariance and analytical midpoint construction.
+    \end{itemize}
+    \item \textbf{Off-origin deshelling, quarter-Pisot DSI cancellation, and real Voronoi proper-volume locking (\texttt{G3-2d} \& \texttt{G-vor-lock})}: Averaging over $4$ quarter-Pisot base windows $w_{\mathrm{base},q} = w_0\phi^{q/4}$ ($q = 0,1,2,3$) and $3$ generic off-origin centers ($\lvert\mathbf{x}_0\rvert \approx 0.40$) over $R_{\mathrm{ent}} \in \{1.80, 1.90, 2.00, 2.10, 2.20\}$ ($24\text{--}45$ sites) locks site-count ratio $\langle N_A/N_0 \rangle_{\mathrm{ada}} = 1.000 \pm 0.008$. However, directly auditing the actual discrete Voronoi proper volume $V_A^{\mathrm{Vor}} = \sum_{u\in A}\Omega(r_u)^3 V_u$ (\texttt{--exp3b-r1}) reveals that site-count proxying leaves a systematic $K$-correlated volume drift of $-3.50\%, -2.06\%, +0.04\%, +2.29\%$ across $K = -0.04\dots +0.04$ (an $O(3\%)$ volume error comparable to the $\sim 3\%$ area signal, equivalent to an artificial $+1.53\%$ area inflation at $K = +0.04$ that ate nearly half of the $-3.26\%$ Jacobson deficit).
+    
+    Eliminating this proxy drift via microsecond bisection on the entangling cutoff radius $\rho$ for each configuration (locking $V_A^{\mathrm{Vor}}$ to the flat reference mean up to the single-cell discreteness floor of $\sim 2\%\text{--}4\%$ at $24\text{--}45$ sites, requiring zero extra eigensolves; $\delta A/A_0$ is evaluated via the continuum area deficit $-K R_{\mathrm{ent}}^2/5$ rather than discrete dual-boundary area) transforms the quantitative behavior cleanly (Table~\ref{tab:exp3b_jacobson}, Figure~\ref{fig:jacobson_ee}):
+    \begin{itemize}
+        \item \emph{Unlocked (coordinate-radius proxy)}: Five-radius mean $\gammaJ = +0.603$ (honest $25$-point pooled $R^2 = 0.703$; $5$-point averaged $R^2 = 0.9996$ smooths out configuration scatter), with non-monotonic per-radius jackknife slopes $-0.044 \pm 0.386$ ($R = 1.80$), $+0.760 \pm 0.282$ ($1.90$), $+0.470 \pm 0.399$ ($2.00$), $+0.870 \pm 0.346$ ($2.10$), and a drop back to $+0.785 \pm 0.180$ ($2.20$).
+        \item \emph{Actual Voronoi proper-volume locked (\texttt{G-vor-lock})}: Removing the volume-proxy drift halves all per-radius jackknife error bars, lifts every radius to $R^2 \in [0.910, 0.997]$, and brings larger radii tightly into the neighborhood of unity: $+1.359 \pm 0.225$ ($1.80$), $+1.236 \pm 0.263$ ($1.90$), $+1.225 \pm 0.169$ ($2.00$), $\mathbf{+1.106 \pm 0.154}$ ($2.10$, $R^2 = 0.9972$), and $\mathbf{+1.169 \pm 0.119}$ ($2.20$, $R^2 = 0.9969$; $5$-radius pooled $+1.209$, $R^2 = 0.9858$).
+        \item \emph{Consistent $S_0$ intercept diagnostic}: Flat $K = 0$ scaling (\texttt{G3-2e c}) is linear with a negative intercept, $S_0(A) = 0.22396\,A - 0.76935$, giving a local effective logarithmic slope $q \equiv \mathrm{d}\ln S_0/\mathrm{d}\ln A = 1.078 > 1$ at $R_{\mathrm{ent}} \approx 2.0$. Because $q > 1$ \emph{inflates} raw $\delta S/\delta A$ slopes by $+7.8\%$, the unlocked $+0.603$ deficit was a genuine volume-proxy/finite-size shortfall rather than an intercept artifact; as an internal self-consistency diagnostic (assuming constant area-law coefficient), dividing the Voronoi-locked slopes by $q = 1.078$ yields $1.026 \pm 0.143$ ($R = 2.10$) and $1.085 \pm 0.111$ ($R = 2.20$).
+    \end{itemize}
+    \item \textbf{Dual-locked wall-distance scan ($R_{\mathrm{int}} \in \{3.50, 4.00, 4.40\}$, \texttt{--exp3b-wall-lock}, Table~\ref{tab:exp3b_jacobson})}: Applying the identical Voronoi proper-volume lock to \emph{both} Frozen and Adaptive across three outer-wall distances ($R_{\mathrm{ent}} = 2.00$, $12$ configurations, wall buffer $1.50a \to 2.40a$) cleanly separates boundary effects from the core geometric mechanism:
+    \begin{itemize}
+        \item \textbf{Adaptive (volume-locked)} relaxes monotonically downward as the outer wall recedes: $+1.458 \pm 0.173$ ($R_{\mathrm{int}} = 3.50$) $\to +1.225 \pm 0.169$ ($4.00$) $\to \mathbf{+1.157 \pm 0.165}$ ($4.40$, $R^2 = 0.979$; divided by $q = 1.078$: $1.073 \pm 0.153$).
+        \item \textbf{Frozen (volume-locked)} remains strongly \emph{negative} across all three wall distances and grows \emph{more} negative as the wall recedes: $-0.300 \pm 0.148$ ($3.50$) $\to -0.574 \pm 0.146$ ($4.00$) $\to \mathbf{-0.673 \pm 0.147}$ ($4.40$, $R^2 = 0.976$)---separated from Adaptive by $\mathbf{8.3\sigma}$ ($11.4\sigma$ from $+1.000$), confirming that fixed vertices fail Jacobson balance even under proper-volume control because coordinate area $A_{\mathrm{coord}} = A_{\mathrm{proper}}/a_{\mathrm{proper}}^2$ expands under positive curvature.
+    \end{itemize}
+    Because these balls contain only $24\text{--}45$ vertices (not yet spanning an inflation step), asymptotic convergence $\gammaJ \to +1.000$ at $R_{\mathrm{ent}} \gg 2a$ is explicitly left \emph{open}.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Fixed-proper-volume $2\mathrm{D}$ entanglement audit (\texttt{Exp 3B v3}, \texttt{--exp3b-r1}, and \texttt{--exp3b-wall-lock}, $1$-hop conformal operator, $4$ quarter-Pisot phases $\times$ $3$ off-origin centers = $12$ configurations). Top: per-radius jackknife slopes before and after locking actual discrete Voronoi proper volume $V_A^{\mathrm{Vor}} = \sum_{u\in A}\Omega_u^3 V_u$. Bottom: dual-locked wall-distance scan at $R_{\mathrm{ent}} = 2.00$.}
+\label{tab:exp3b_jacobson}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textbf{Per-radius 5-point Adaptive $\gammaJ \pm \mathrm{SE}_{\mathrm{jack}}$ ($R_{\mathrm{int}} = 4.00$, $1$-hop conformal; $25$-pt unlocked pooled $R^2 = 0.703$)}} \\
+Radius $R_{\mathrm{ent}}$ & Unlocked $\gammaJ \pm \mathrm{SE}$ ($R^2$) & \textbf{Voronoi-Locked $\gammaJ \pm \mathrm{SE}$ ($R^2$)} & Locked $/ q$ ($q=1.078$) & Note \\
+\midrule
+$1.80$ ($N_A \approx 24$) & $-0.044 \pm 0.386$ ($0.010$) & $+1.359 \pm 0.225$ ($0.910$) & $1.260 \pm 0.209$ & Discreteness-dominated \\
+$1.90$ & $+0.760 \pm 0.282$ ($0.957$) & $+1.236 \pm 0.263$ ($0.918$) & $1.146 \pm 0.244$ & --- \\
+$2.00$ & $+0.470 \pm 0.399$ ($0.953$) & $+1.225 \pm 0.169$ ($0.981$) & $1.136 \pm 0.156$ & --- \\
+$2.10$ & $+0.870 \pm 0.346$ ($0.988$) & $\mathbf{+1.106 \pm 0.154}$ ($\mathbf{0.997}$) & $\mathbf{1.026 \pm 0.143}$ & Consistency diagnostic \\
+$2.20$ ($N_A \approx 45$) & $+0.785 \pm 0.180$ ($0.923$) & $\mathbf{+1.169 \pm 0.119}$ ($\mathbf{0.997}$) & $\mathbf{1.085 \pm 0.111}$ & Consistency diagnostic \\
+\textbf{5-rad.~pooled} & $+0.603$ ($R^2_{\text{5-pt}} = 0.9996$) & $\mathbf{+1.209}$ ($R^2_{\text{5-pt}} = 0.9858$) & $1.121$ & $\gammaJ \to 1$ at $R \gg 2a$ open \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Dual-locked wall-distance scan ($R_{\mathrm{ent}} = 2.00$, $12$ configs, \texttt{--exp3b-wall-lock})}} \\
+Cavity $R_{\mathrm{int}}$ (Buffer) & Frozen Unlocked ($R^2$) & \textbf{Frozen $V_A$-Locked ($R^2$)} & Adaptive Unlocked ($R^2$) & \textbf{Adaptive $V_A$-Locked ($R^2$)} \\
+\midrule
+$3.50$ ($1.50\,a$) & $-0.625 \pm 0.306$ ($0.968$) & $-0.300 \pm 0.148$ ($0.906$) & $+0.734 \pm 0.396$ ($0.982$) & $+1.458 \pm 0.173$ ($0.985$) \\
+$4.00$ ($2.00\,a$) & $-0.905 \pm 0.305$ ($0.988$) & $-0.574 \pm 0.146$ ($0.967$) & $+0.470 \pm 0.399$ ($0.953$) & $+1.225 \pm 0.169$ ($0.981$) \\
+$\mathbf{4.40}$ ($2.40\,a$) & $-1.006 \pm 0.306$ ($0.991$) & $\mathbf{-0.673 \pm 0.147}$ ($0.976$) & $+0.392 \pm 0.398$ ($0.934$) & $\mathbf{+1.157 \pm 0.165}$ ($\mathbf{0.979}$) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\linewidth]{figs/fig4_jacobson_ee_balance.pdf}
+\caption{Jacobson (2015) fixed-proper-volume $2\mathrm{D}$ entanglement audit (\texttt{Exp 3B} \& \texttt{--exp3b-r1 / --exp3b-wall-lock}). (a) Per-radius $1$-hop Adaptive slope $\gammaJ(R_{\mathrm{ent}})$ with $12$-configuration jackknife SEs: unlocked coordinate-radius proxy (dashed, showing the non-monotonic $R_{\mathrm{ent}} = 2.20$ dip) versus actual Voronoi proper-volume locked (solid, converging to $+1.106 \pm 0.154$ and $+1.169 \pm 0.119$). (b) Dual-locked wall-distance scan ($R_{\mathrm{int}} \in \{3.50, 4.00, 4.40\}$, $R_{\mathrm{ent}} = 2.00$): volume-locked Adaptive converges monotonically toward $+1.00$ ($+1.458 \to +1.157 \pm 0.165$), whereas volume-locked Frozen grows more negative ($-0.300 \to -0.673 \pm 0.147$, $8.3\sigma$ separated).}
+\label{fig:jacobson_ee}
+\end{figure}
+
+% ============================================================================
+\section{Discussion, Open Theoretical Obstructions, and Conclusions}
+\label{sec:conclusions}
+% ============================================================================
+
+\paragraph{Variable-$N[g]$ Hilbert spaces, field-dependent cutoffs, and renormalization consistency.}
+Recruiting new vertices from $\Eperp$ as physical volume expands ($277 \to 5{,}284$ sites across the Schwarzschild throat) makes the discrete fermion Hilbert-space dimension $4 N[g]$ and the local regulator depend directly on the background metric $g(\mathbf{x})$. While well-defined for classical background-field spectral audits (where $g$ is external and the spectral action $\mathrm{Tr}\,f(H_W[g]^2/\Lambda^2)$ is evaluated per configuration, analogous to boundary-value heat kernels~\cite{Gilkey1975,Vassilevich2003}), promoting this adaptive prescription to a \emph{dynamical quantum gravity theory} raises three unresolved consistency requirements: (i) defining a background-independent path-integral measure $\mathcal{D}g$ across sectors of jumping dimension $N[g]$ (akin to dynamical triangulations or growing Hilbert spaces in cosmology); (ii) verifying whether diffeomorphism Ward identities can survive a field-dependent cutoff without uncancelled anomalies; and (iii) establishing a non-trivial continuum renormalization group flow capable of suppressing the $O(1\%\text{--}4\%)$ log-periodic $\ln\phi$-DSI ripple below PPN/SME weak-field bounds~\cite{Collins2004,Will2014,KosteleckyRussell2011}. Until these are addressed, adaptive contravariant projection should be regarded strictly as a \emph{kinematic strong-field lattice regulator}.
+
+\paragraph{Summary of verified results.}
+Within these explicit boundaries, our five-engine audit establishes:
+\begin{enumerate}
+    \item \textbf{Discrete metric-automorphism tori (F-type $D_6$ and $E_8^{(1)}$)}: Both Theorem~1 ($k_1 \equiv k_2 \equiv k_3 \pmod 3$, $GL(6,\mathbb{Z})$ equivariance) and Proposition~2 ($k_0 \equiv k_1 \equiv k_2 \equiv k_3 \pmod 3$, synchronous glue-coset $3$-cycle on $E_8^{(1)} = \mathrm{Glue}_{\mathbb{Z}_2^2}(D_6 \oplus D_2)$, exhaustively verified across all $3^4 = 81$ classes: $3$ pass $240/240$, $78$ fail) are proven and verified to $\le 3.55\times 10^{-15}$.
+    \item \textbf{Strong-field Schwarzschild horizon and throat audits}: At $s_H = 4.000$ ($64\times$ volume), origin $\Zgrav$ dips to $0.582\times$ (shell jump) while retaining $1.67\%$ six-point $k_0$-flatness and $2.27\%$ $8$-dir CV, whereas $4$ off-origin phason shifts give $0.979 \pm 0.141$ ($-2.1\%$); flat-space scaling across one $D_6$ point-set inflation generation ($R_{\mathrm{int}} = 3.00 \to 4.86$, actual $V$ $\times 3.95$) drifts $-26.1\%$ over $3.00 \to 4.50$ before stabilizing at $-0.14\%$ in the final step $4.50 \to 4.86$. On inhomogeneous Schwarzschild throats, DEC weights stay strictly positive ($\mathrm{neg}\star_0 = \mathrm{neg}\star_1 = 0$), proper volumes compress from frozen median $12.465$ to $0.9675$, and the covariant vacuum density median lifts $1.82\times$ ($0.255 \to 0.464$, $\nabla_i\gamma^j \le 1.97\times 10^{-12}$) while retaining $49.7\%$ spatial CV from wall/facet spread.
+    \item \textbf{Tuned discrete-time $\cEM^2 = 1$ cavity crossing}: Symmetric Euclidean time discretization matches the $4^4$ symmetry identity ($6.22\times 10^{-15}$), passes BZ-clamp independence ($\le 1.8\times 10^{-9}$), holds an IR plateau $\cEM^2 \in [0.993, 1.000]$ across $\Lambda \le 1.20$ at $a_\tau^* = 1.2591$ ($D_6$) while revealing a $+6.5\%$ UV jump at $\Lambda = 1.50$ near $2/a_\tau^* = 1.588$, and preserves $26{,}821\times$ ($\ZB$) and $82.4\times$ ($\ZE$) $\Ih$ suppression.
+    \item \textbf{Volume-locked $2\mathrm{D}$ entanglement balance}: Replacing the $2$-hop Wilson term with the $1$-hop conformal operator (flat exactness $\le 8.66\times 10^{-15}$, variable-$\Omega$ Rayleigh order $p = 0.85 \to 2.36$) and locking actual Voronoi proper volumes separates Adaptive ($+1.157 \pm 0.165$ at $R_{\mathrm{int}} = 4.40$, $R^2 = 0.979$; $+1.106 \pm 0.154$ at $R_{\mathrm{ent}} = 2.10$) from sign-flipped Frozen ($-0.673 \pm 0.147$, $8.3\sigma$ apart), while leaving asymptotic convergence to $+1.000$ at $R_{\mathrm{ent}} \gg 2a$ and doubler-free overlap/Ginsparg--Wilson extensions~\cite{Luscher1998} open for larger sparse solvers.
+\end{enumerate}
+
+\paragraph{Reproducibility Statement.}
+All five engines in Table~\ref{tab:p6_inventory} are single-file, zero-external-dependency Rust programs compiling cleanly with \texttt{rustc -O} ($0$ errors, $0$ warnings). Complete source code, all seventeen unmodified English execution logs (the twelve baseline logs plus \path{paper6_r1_exp2a_all81.log}, \path{paper6_r1_exp1_audits.log}, \path{paper6_r1_exp2b_multiobs.log}, \path{paper6_r1_exp3b_audits.log}, and \path{paper6_r1_exp3b_wall_lock.log}), pure-\LaTeX{} figure scripts, and automated verification scripts are provided for referee inspection upon submission and archived in the public release repository \url{https://github.com/kqalea/e8-adaptive-projection-gravity}.
+
+% ============================================================================
+\appendix
+\section{Explicit $D_6 \oplus D_2$ Automorphism Matrices and $1$-Hop Conformal Wilson Assembly}
+\label{app:matrices}
+% ============================================================================
+
+\paragraph{Integer automorphism matrices in doubled $E_8$ coordinates.}
+For $X \in \mathbb{Z}^8$ representing $x = X/2 \in \Lambda_{E_8}$ (all coordinates same parity, $\sum_{k=0}^7 X_k \equiv 0 \pmod 4$), the spatial $D_6$ block $(X_0,\dots,X_5)$ transforms linearly via the bidirectional Fibonacci sequence $F_k$:
+\begin{equation}
+a'_\alpha = a_\alpha F_{k_\alpha - 1} + b_\alpha F_{k_\alpha}, \qquad
+b'_\alpha = a_\alpha F_{k_\alpha} + b_\alpha F_{k_\alpha + 1} \qquad (\alpha \in \{x, y, z\}),
+\label{eq:app_d6}
+\end{equation}
+while the orthogonal $D_2$ temporal block $(X_6, X_7)$ transforms under $(M_+^{(D_2)})^{k_0} = F_{k_0} M_+^{(D_2)} + F_{k_0 - 1} I_2$ as
+\begin{equation}
+X'_6 = \frac{(3 F_{k_0} + 2 F_{k_0 - 1}) X_6 + F_{k_0} X_7}{2}, \qquad
+X'_7 = \frac{F_{k_0} X_6 + (-F_{k_0} + 2 F_{k_0 - 1}) X_7}{2},
+\label{eq:app_d2}
+\end{equation}
+with parallel/perpendicular temporal eigen-coordinates $t_\parallel = \frac{1}{2}(\phi^2 X_6 + \phi^{-1} X_7)$ and $t_\perp = \frac{1}{2}(\phi^{-1} X_6 - \phi^2 X_7)$ obeying $t_\parallel(X') = \phi^{k_0} t_\parallel(X)$ and $t_\perp(X') = \bar\phi^{k_0} t_\perp(X)$ identically.
+
+\paragraph{$1$-hop conformal Laplace--Beltrami Wilson operator.}
+For $g_{ij}(\mathbf{x}) = \Omega(\mathbf{x})^2\delta_{ij}$, setting $\tilde{\star}_1(uv) = \Omega(\mathbf{x}_{\mathrm{mid}})\star_1(uv)$ and $\Vtilde_u = \Omega(\mathbf{x}_u)^3 V_u$ yields the strictly Hermitian off-diagonal Wilson block $-\frac{r_W \tilde{\star}_1(uv)}{2\sqrt{\Vtilde_u\Vtilde_v}}\Uspin(u,v)\beta$ and conservative diagonal block $(m_0 + \frac{r_W}{2\Vtilde_u}\mathrm{diag}_{\mathrm{conf}}[u])\beta$, where $\mathrm{diag}_{\mathrm{conf}}[u] = \sum_{v \sim u,\; v\in V_{\mathrm{int}}} \tilde{\star}_1(uv) + \Omega(\mathbf{x}_u)\max(0, \mathrm{diag\_sum}[u] - \sum_{v\sim u,\; v\in V_{\mathrm{int}}}\star_1(uv))$. Under uniform constant rescaling $\mathbf{x} \mapsto \Omega_0^{-1}\mathbf{x}$ with $\Omega \equiv \Omega_0$, $\tilde{\star}_1 / \Vtilde_u = (\Omega_0 \Omega_0^{-1}\star_1)/(\Omega_0^3 \Omega_0^{-3} V_u) \equiv \star_1/V_u$ cancels $\Omega_0$ identically at every momentum in $[0, \pi]$ (verified in \texttt{G3-2e} to $\le 8.66\times 10^{-15}$), while for smooth spatially varying $\Omega(\mathbf{x})$ the midpoint edge evaluation is analytically $O(a^2)$ (weak-form Rayleigh check \texttt{G-lb} yields $p = 0.85$ on the coarse pair $1.00\to 0.75$ and $p = 2.36$ on the fine pair $0.75\to 0.50$).
+
+\section*{Acknowledgments}
+The author acknowledges the use of AI-assisted large language models for code review and manuscript editing. All mathematical proofs are presented in full for direct human verification; all scientific decisions, numerical executions, physical interpretations, and final verification of every reported number were performed by the author.
+
+% ============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Elser1985}
+V.~Elser,
+\textit{Indexing problems in quasicrystal diffraction},
+Phys.\ Rev.\ B \textbf{32}, 4892 (1985).
+
+\bibitem{KatzDuneau1986}
+A.~Katz and M.~Duneau,
+\textit{Quasiperiodic patterns and icosahedral symmetry},
+J.\ Phys.\ (Paris) \textbf{47}, 181 (1986).
+
+\bibitem{Levine1985}
+D.~Levine, T.~C.~Lubensky, S.~Ostlund, S.~Ramaswamy, P.~J.~Steinhardt, and J.~Toner,
+\textit{Elasticity and dislocations in pentagonal and icosahedral quasicrystals},
+Phys.\ Rev.\ Lett.\ \textbf{54}, 1520 (1985).
+
+\bibitem{Lubensky1985}
+T.~C.~Lubensky, S.~Ramaswamy, and J.~Toner,
+\textit{Hydrodynamics of icosahedral quasicrystals},
+Phys.\ Rev.\ B \textbf{32}, 7444 (1985).
+
+\bibitem{Socolar1986}
+J.~E.~S.~Socolar, T.~C.~Lubensky, and P.~J.~Steinhardt,
+\textit{Phonons, phasons, and dislocations in quasicrystals},
+Phys.\ Rev.\ B \textbf{34}, 3345 (1986).
+
+\bibitem{Senechal1995}
+M.~Senechal,
+\textit{Quasicrystals and Geometry},
+Cambridge University Press (1995).
+
+\bibitem{BaakeGrimm2013}
+M.~Baake and U.~Grimm,
+\textit{Aperiodic Order. Vol.\ 1: A Mathematical Invitation},
+Cambridge University Press (2013).
+
+\bibitem{ConwaySloane1999}
+J.~H.~Conway and N.~J.~A.~Sloane,
+\textit{Sphere Packings, Lattices and Groups}, 3rd ed.,
+Springer, New York (1999).
+
+\bibitem{Nikulin1980}
+V.~V.~Nikulin,
+\textit{Integral symmetric bilinear forms and some of their applications},
+Math.\ USSR Izvestiya \textbf{14}, 103 (1980).
+
+\bibitem{Hirani2003}
+A.~N.~Hirani,
+\textit{Discrete Exterior Calculus},
+Ph.D.\ thesis, California Institute of Technology (2003).
+
+\bibitem{Wilson1974}
+K.~G.~Wilson,
+\textit{Confinement of quarks},
+Phys.\ Rev.\ D \textbf{10}, 2445 (1974).
+
+\bibitem{Luscher1998}
+M.~L\"uscher,
+\textit{Exact chiral symmetry on the lattice and the Ginsparg--Wilson relation},
+Phys.\ Lett.\ B \textbf{428}, 342 (1998), \texttt{arXiv:hep-lat/9802011}.
+
+\bibitem{Gilkey1975}
+P.~B.~Gilkey,
+\textit{The spectral geometry of a Riemannian manifold},
+J.\ Diff.\ Geom.\ \textbf{10}, 601 (1975).
+
+\bibitem{Vassilevich2003}
+D.~V.~Vassilevich,
+\textit{Heat kernel expansion: user's manual},
+Phys.\ Rep.\ \textbf{388}, 279 (2003), \texttt{arXiv:hep-th/0306138}.
+
+\bibitem{ChamseddineConnes1997}
+A.~H.~Chamseddine and A.~Connes,
+\textit{The spectral action principle},
+Commun.\ Math.\ Phys.\ \textbf{186}, 731 (1997), \texttt{arXiv:hep-th/9606001}.
+
+\bibitem{Sornette1998}
+D.~Sornette,
+\textit{Discrete-scale invariance and complex dimensions},
+Phys.\ Rep.\ \textbf{297}, 239 (1998), \texttt{arXiv:cond-mat/9707012}.
+
+\bibitem{Collins2004}
+J.~Collins, A.~Perez, D.~Sudarsky, L.~Urrutia, and H.~Vucetich,
+\textit{Lorentz invariance and quantum gravity: An additional fine-tuning problem?},
+Phys.\ Rev.\ Lett.\ \textbf{93}, 191301 (2004), \texttt{arXiv:gr-qc/0403053}.
+
+\bibitem{Will2014}
+C.~M.~Will,
+\textit{The confrontation between general relativity and experiment},
+Living Rev.\ Relativ.\ \textbf{17}, 4 (2014), \texttt{arXiv:1403.7377}.
+
+\bibitem{KosteleckyRussell2011}
+V.~A.~Kosteleck\'y and N.~Russell,
+\textit{Data tables for Lorentz and CPT violation},
+Rev.\ Mod.\ Phys.\ \textbf{83}, 11 (2011), \texttt{arXiv:0801.0287}.
+
+\bibitem{Jacobson1995}
+T.~Jacobson,
+\textit{Thermodynamics of spacetime: The Einstein equation of state},
+Phys.\ Rev.\ Lett.\ \textbf{75}, 1260 (1995), \texttt{arXiv:gr-qc/9504004}.
+
+\bibitem{Jacobson2015}
+T.~Jacobson,
+\textit{Entanglement equilibrium and the Einstein equation},
+Phys.\ Rev.\ Lett.\ \textbf{116}, 201101 (2016), \texttt{arXiv:1505.04753}.
+
+\bibitem{Paper2}
+Y.-F.~Chen,
+\textit{Lattice field theory on three-dimensional $E_8 \to H_3$ icosahedral quasicrystals: real-time gauge--Higgs--fermion dynamics, $\ell = 4$ isotropy audits, and non-periodic regulator trade-offs},
+version \texttt{v1.0.1}, Zenodo DOI \texttt{10.5281/zenodo.24735351} (Concept DOI \texttt{10.5281/zenodo.24734895}) (2026).
+
+\bibitem{Paper3A}
+Y.-F.~Chen,
+\textit{Conforming Regge gravity, spin-2 isotropy, and near-horizon echo screening on a three-dimensional $E_8 \to H_3$ quasicrystal},
+version \texttt{v1.0.1}, Zenodo DOI \texttt{10.5281/zenodo.24751438} (Concept DOI \texttt{10.5281/zenodo.24750508}) (2026).
+
+\bibitem{Paper3B}
+Y.-F.~Chen,
+\textit{Multi-spin entanglement area laws, boost-window isotropy, and continuum UV-universality audits of one-loop black-hole entropy on a three-dimensional $E_8 \to H_3$ quasicrystal regulator},
+version \texttt{v1.0.1}, Zenodo DOI \texttt{10.5281/zenodo.24766475} (Concept DOI \texttt{10.5281/zenodo.24759523}) (2026).
+
+\bibitem{Paper5}
+Y.-F.~Chen,
+\textit{Symmetry constraints and non-periodic limits of one-loop gauge and spin-2 counterterms on a cut-and-project icosahedral lattice},
+version \texttt{v2.0.1}, Zenodo DOI \texttt{10.5281/zenodo.24791749} (Concept DOI \texttt{10.5281/zenodo.24775982}) (2026).
+
+\end{thebibliography}
+
+\end{document}

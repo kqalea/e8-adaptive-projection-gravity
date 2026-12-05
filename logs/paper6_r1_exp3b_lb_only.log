@@ -1,0 +1,9 @@
+=========================================================================
+Paper 6 R1 must-do 4: Exp 3B real proper volume, per-radius SEM and wall scan
+=========================================================================
+
+[G-lb] 1-hop Laplace-Beltrami convergence, K = +0.04, f = cos(pi r/4):
+[G-lb] h = 1.00: 30 sites, RMS relative error = 2.3057e-2
+[G-lb] h = 0.75: 60 sites, RMS relative error = 1.6818e-2
+[G-lb] h = 0.50: 222 sites, RMS relative error = 2.8901e-2
+[G-lb] fitted order: p(h=1.00->0.75) = 1.097, p(0.75->0.50) = -1.335
