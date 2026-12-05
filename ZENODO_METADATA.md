@@ -36,6 +36,7 @@ quasicrystal; cut-and-project; E8 lattice; strong-field gravity; entanglement en
 | references | `10.5281/zenodo.24734895` | Paper 2 (concept DOI) |
 | references | `10.5281/zenodo.24750508` | Paper 3A (concept DOI) |
 | references | `10.5281/zenodo.24759523` | Paper 3B (concept DOI) |
+| isSupplementedBy | GitHub `kqalea/e8-adaptive-projection-gravity` | **private repository**; add the URL only if/when it becomes public |
 
 ## After reserving the DOI
 
