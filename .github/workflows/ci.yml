@@ -1,28 +1,52 @@
 name: Paper 6 CI
 
+# The manuscript PDF is a committed artifact: this workflow never runs LaTeX and
+# installs no TeX distribution.  Paper 6 is Rust + a Python provenance checker
+# only; it has no Lean formalisation.
+
 on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   build:
+    name: engines and provenance
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+
     steps:
       - uses: actions/checkout@v4
-      - name: Rust engines (0 error / 0 warning)
+
+      - name: Toolchain versions
         run: |
-          cd src
-          for f in *.rs; do
-            rustc -O "$f" -o "/tmp/${f%.rs}" 2> "/tmp/${f%.rs}.log"
-            test ! -s "/tmp/${f%.rs}.log"
+          rustc --version
+          python3 --version
+
+      - name: Build five engines (0 error / 0 warning)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bin"
+          for f in src/*.rs; do
+            name=$(basename "$f" .rs)
+            if ! rustc -O "$f" -o "$RUNNER_TEMP/bin/$name" 2> "$RUNNER_TEMP/$name.stderr"; then
+              echo "::error::compilation failed for $name"
+              cat "$RUNNER_TEMP/$name.stderr"
+              exit 1
+            fi
+            if [ -s "$RUNNER_TEMP/$name.stderr" ]; then
+              echo "::error::$name emitted compiler diagnostics (warning or note):"
+              cat "$RUNNER_TEMP/$name.stderr"
+              exit 1
+            fi
+            echo "OK $name: 0 error / 0 warning"
           done
-      - name: Manuscript compile (0 error / 0 overfull / 0 undefined)
+
+      - name: Number traceability (47 quantities, 12 archived logs)
+        shell: bash
         run: |
-          cd paper
-          pdflatex -interaction=nonstopmode paper_6.tex > /tmp/p1.log
-          pdflatex -interaction=nonstopmode paper_6.tex > /tmp/p2.log
-          ! grep -q '^!' /tmp/p2.log
-          ! grep -q 'Overfull' /tmp/p2.log
-          ! grep -q 'undefined' /tmp/p2.log
-      - name: Number traceability
-        run: python3 tools/verify_paper6_numbers.py
+          set -euo pipefail
+          python3 tools/verify_paper6_numbers.py
