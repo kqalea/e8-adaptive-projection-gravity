@@ -1,16 +1,13 @@
 # Zenodo metadata
 
-## Workflow (option 1: reserved DOI, draft only)
+## Publication status
 
-1. In the Zenodo upload form, click **Reserve DOI** (the draft stays private; the DOI is *reserved* but not yet resolvable).
-2. Paste the reserved DOI number below and in `CITATION.cff`; keep the record as a **draft** until the final release.
-3. Publish only once, at the end of the submission round; no per-version re-archiving is needed.
-4. Related identifiers can be added at any time before publishing.
+Published on 2026-12-05; the version DOI resolves and the record is open. No per-version re-archiving is needed.
 
 | Field | Value |
 |---|---|
-| Reserved DOI | `10.5281/zenodo.24858804` (reserved; resolves after publish) |
-| Concept DOI | assigned at the first publish (reserved DOI becomes the v1.0.0 record) |
+| Version DOI | `10.5281/zenodo.24858804` (published 2026-12-05) |
+| Concept DOI | `10.5281/zenodo.24858803` |
 | Title | Adaptive Contravariant Projection, Discrete Metric-Automorphism Tori, and Strong-Field Regularisation Audits on Cut-and-Project Icosahedral Quasicrystals |
 | Creator | Chen, Yen-Fu (ORCID `0009-0007-5349-6846`, Jecision Digital Co., Ltd.) |
 | Resource type | Software |
@@ -18,7 +15,7 @@
 | Version | v1.0.0 |
 | Language | English |
 | License | CC BY 4.0 (manuscript, figures, logs); code MIT (stated in the description) |
-| Access | Private draft (publish later; choose Open or Restricted at publish time) |
+| Access | Open (published) |
 
 ## Description
 
@@ -38,6 +35,6 @@ quasicrystal; cut-and-project; E8 lattice; strong-field gravity; entanglement en
 | references | `10.5281/zenodo.24759523` | Paper 3B (concept DOI) |
 | isSupplementedBy | GitHub `kqalea/e8-adaptive-projection-gravity` | **private repository**; add the URL only if/when it becomes public |
 
-## After reserving the DOI
+## Publication
 
-Fill the reserved number in this file and in `CITATION.cff` (`doi:`), commit, and push. Do not cite the DOI publicly before the record is published (a reserved DOI does not resolve).
+The record is published (Open). The version DOI `10.5281/zenodo.24858804` resolves, and `CITATION.cff` carries the same `doi:`. The concept DOI is `10.5281/zenodo.24858803`.

@@ -1,6 +1,7 @@
 # e8-adaptive-projection-gravity
 
 [![CI](https://github.com/kqalea/e8-adaptive-projection-gravity/actions/workflows/ci.yml/badge.svg)](https://github.com/kqalea/e8-adaptive-projection-gravity/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24858804.svg)](https://doi.org/10.5281/zenodo.24858804)
 
 Five dependency-free Rust engines that audit adaptive contravariant projection on a 3D
 **D6 ⊂ E8 → H3** icosahedral quasicrystal: rank-3 discrete metric-automorphism tori, a
@@ -12,9 +13,7 @@ Reproducibility artifact for *Adaptive Contravariant Projection, Discrete
 Metric-Automorphism Tori, and Strong-Field Regularisation Audits on Cut-and-Project
 Icosahedral Quasicrystals* (20-page manuscript in [`paper/paper_6.pdf`](paper/paper_6.pdf)).
 
-**Review status**: Qwen R3 Accept. **Zenodo DOI** `10.5281/zenodo.24858804` is reserved
-for the `v1.0.0` release; the record is still an unpublished draft, so there is no live
-DOI badge.
+**Review status**: Qwen R3 Accept. **Zenodo DOI**: [`10.5281/zenodo.24858804`](https://doi.org/10.5281/zenodo.24858804) (all versions [`10.5281/zenodo.24858803`](https://doi.org/10.5281/zenodo.24858803)).
 
 ## Why adaptive projection
 
@@ -108,8 +107,9 @@ Code (`src/`, `tools/`) is MIT; the manuscript, figures and logs are CC BY 4.0. 
 [`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt) and [`LICENSING.md`](LICENSING.md).
 
 Author: Yen-Fu Chen (ORCID [0009-0007-5349-6846](https://orcid.org/0009-0007-5349-6846),
-`dev@jecision.com`). The reserved Zenodo DOI `10.5281/zenodo.24858804` does not resolve
-until the draft is published; until then cite the `v1.0.0` repository and the manuscript.
+`dev@jecision.com`). Archived at Zenodo: version DOI
+[`10.5281/zenodo.24858804`](https://doi.org/10.5281/zenodo.24858804), concept DOI
+`10.5281/zenodo.24858803`.
 
 ```bibtex
 @software{chen_paper6_2026,
@@ -118,7 +118,7 @@ until the draft is published; until then cite the `v1.0.0` repository and the ma
              and Strong-Field Regularisation Audits on Cut-and-Project Icosahedral Quasicrystals},
   year    = {2026},
   version = {v1.0.0},
-  note    = {Zenodo DOI 10.5281/zenodo.24858804 reserved; unpublished draft},
+  doi     = {10.5281/zenodo.24858804},
   url     = {https://github.com/kqalea/e8-adaptive-projection-gravity}
 }
 ```
