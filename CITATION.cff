@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or the archived logs, please cite the accompanying manuscript and this software archive."
-title: "Adaptive Contravariant Projection, Discrete Metric-Automorphism Tori, and Strong-Field Regularisation Audits on Cut-and-Project Icosahedral Quasicrystals"
+title: "Adaptive Contravariant Projection, Discrete Metric-Automorphism Tori, and Strong-Field Regularization Audits on Cut-and-Project Icosahedral Quasicrystals"
 type: software
 authors:
   - family-names: Chen
@@ -10,7 +10,11 @@ authors:
     email: "dev@jecision.com"
 url: "https://github.com/kqalea/e8-adaptive-projection-gravity"
 repository-code: "https://github.com/kqalea/e8-adaptive-projection-gravity"
-doi: "10.5281/zenodo.24858804"
+doi: "10.5281/zenodo.24858803"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24858804"
+    description: "Version DOI (this release)"
 version: "1.0.0"
 date-released: "2026-12-05"
 license: MIT
@@ -20,3 +24,12 @@ keywords:
   - E8 lattice
   - strong-field gravity
   - entanglement entropy
+preferred-citation:
+  type: article
+  title: "Adaptive Contravariant Projection, Discrete Metric-Automorphism Tori, and Strong-Field Regularization Audits on Cut-and-Project Icosahedral Quasicrystals"
+  authors:
+    - family-names: "Chen"
+      given-names: "Yen-Fu"
+      orcid: "https://orcid.org/0009-0007-5349-6846"
+  year: 2026
+  notes: "Preprint archived in paper/paper_6.pdf"

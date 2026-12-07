@@ -29,4 +29,4 @@ Each engine prints its gates and measurements; the archived logs in `logs/` are 
 
 ## Logs
 
-The 18 files in `logs/` are the unmodified execution outputs (English gates and numbers). Do not edit them.
+The 17 authoritative files (+1 auxiliary = 18) in `logs/` are the unmodified execution outputs (English gates and numbers). Do not edit them.
