@@ -124,7 +124,7 @@ Author: Yen-Fu Chen (ORCID [0009-0007-5349-6846](https://orcid.org/0009-0007-534
 ```
 
 Companion artifacts: Paper 5 one-loop spectral action
-[`10.5281/zenodo.24775982`](https://doi.org/10.5281/zenodo.24775982), Paper 2
+[`10.5281/zenodo.24791749`](https://doi.org/10.5281/zenodo.24791749), Paper 2
 [`10.5281/zenodo.24734895`](https://doi.org/10.5281/zenodo.24734895), Paper 3A
 [`10.5281/zenodo.24750508`](https://doi.org/10.5281/zenodo.24750508) and Paper 3B
 [`10.5281/zenodo.24759523`](https://doi.org/10.5281/zenodo.24759523).
